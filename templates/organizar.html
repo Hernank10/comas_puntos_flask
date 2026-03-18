@@ -1,0 +1,1101 @@
+{% extends "base.html" %}
+
+{% block title %}Organizar Oraciones - Comas y Puntos{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .organize-hero {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .organize-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.2;
+    }
+    
+    .organize-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .organize-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    /* Contenedor principal */
+    .organize-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    [data-bs-theme="dark"] .organize-container {
+        background: #2c3e50;
+    }
+    
+    /* Header del ejercicio */
+    .organize-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .category-badge-large {
+        background: rgba(255,255,255,0.2);
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        backdrop-filter: blur(5px);
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .difficulty-badge {
+        background: rgba(255,255,255,0.2);
+        padding: 5px 15px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+    }
+    
+    /* Área de juego */
+    .game-area {
+        padding: 30px;
+        background: #f8f9fa;
+    }
+    
+    [data-bs-theme="dark"] .game-area {
+        background: #34495e;
+    }
+    
+    /* Partes arrastrables */
+    .parts-container {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        min-height: 120px;
+        border: 2px dashed #dee2e6;
+        transition: all 0.3s;
+    }
+    
+    [data-bs-theme="dark"] .parts-container {
+        background: #2c3e50;
+    }
+    
+    .draggable-part {
+        display: inline-block;
+        padding: 12px 20px;
+        margin: 5px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        cursor: move;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: all 0.3s;
+        font-size: 1rem;
+        user-select: none;
+        border: 2px solid transparent;
+    }
+    
+    .draggable-part:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    .draggable-part.dragging {
+        opacity: 0.5;
+        transform: scale(0.95);
+        cursor: grabbing;
+    }
+    
+    .draggable-part:active {
+        cursor: grabbing;
+    }
+    
+    /* Zona de destino */
+    .drop-zone {
+        min-height: 150px;
+        border: 3px dashed #f093fb;
+        border-radius: 15px;
+        padding: 20px;
+        background: rgba(240, 147, 251, 0.05);
+        transition: all 0.3s;
+        margin: 20px 0;
+    }
+    
+    .drop-zone.active {
+        border-color: #f5576c;
+        background: rgba(245, 87, 108, 0.1);
+        transform: scale(1.02);
+    }
+    
+    .drop-zone.has-items {
+        border-style: solid;
+        background: rgba(102, 126, 234, 0.05);
+    }
+    
+    /* Elementos colocados */
+    .dropped-part {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 15px;
+        margin: 5px;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    .remove-btn {
+        background: none;
+        border: none;
+        color: white;
+        margin-left: 8px;
+        padding: 0 5px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+    }
+    
+    .remove-btn:hover {
+        transform: scale(1.2);
+        color: #ff6b6b;
+    }
+    
+    /* Controles */
+    .organize-controls {
+        padding: 20px 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: white;
+    }
+    
+    [data-bs-theme="dark"] .organize-controls {
+        background: #2c3e50;
+    }
+    
+    .btn-organize {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        flex: 1;
+        justify-content: center;
+        border: none;
+        color: white;
+    }
+    
+    .btn-organize:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .btn-verify {
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+    }
+    
+    .btn-reset {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    
+    .btn-hint {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+    
+    /* Feedback visual */
+    .feedback-area {
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+    
+    [data-bs-theme="dark"] .feedback-area {
+        background: #34495e;
+    }
+    
+    .feedback-card {
+        border-radius: 12px;
+        padding: 20px;
+        animation: slideUp 0.3s ease-out;
+    }
+    
+    .feedback-correct {
+        background: #d4edda;
+        border-left: 5px solid #28a745;
+    }
+    
+    .feedback-incorrect {
+        background: #f8d7da;
+        border-left: 5px solid #dc3545;
+    }
+    
+    /* Panel lateral */
+    .stats-panel {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 100px;
+    }
+    
+    [data-bs-theme="dark"] .stats-panel {
+        background: #2c3e50;
+    }
+    
+    .timer-display {
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        color: #f5576c;
+        margin-bottom: 20px;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin: 20px 0;
+    }
+    
+    .stat-box {
+        text-align: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+    
+    [data-bs-theme="dark"] .stat-box {
+        background: #34495e;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 5px;
+    }
+    
+    /* Selector de categorías */
+    .category-selector {
+        margin-top: 20px;
+    }
+    
+    .category-option {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        margin: 5px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: #f8f9fa;
+    }
+    
+    [data-bs-theme="dark"] .category-option {
+        background: #34495e;
+    }
+    
+    .category-option:hover {
+        transform: translateX(5px);
+        background: #e9ecef;
+    }
+    
+    .category-option.selected {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .category-color {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        margin-right: 10px;
+    }
+    
+    /* Animaciones */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    .shake-animation {
+        animation: shake 0.3s ease-in-out;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .pulse-animation {
+        animation: pulse 0.5s ease-in-out;
+    }
+    
+    /* Tips */
+    .tips-container {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 20px;
+    }
+    
+    [data-bs-theme="dark"] .tips-container {
+        background: #34495e;
+    }
+    
+    .tip-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .tip-item:last-child {
+        border-bottom: none;
+    }
+    
+    .tip-icon {
+        width: 25px;
+        margin-right: 10px;
+        color: #f093fb;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .organize-title {
+            font-size: 2rem;
+        }
+        
+        .organize-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .organize-controls {
+            flex-direction: column;
+        }
+        
+        .stats-panel {
+            position: static;
+            margin-top: 20px;
+        }
+        
+        .draggable-part {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="organize-hero text-center" data-aos="fade-down">
+    <div class="container">
+        <h1 class="organize-title">
+            <i class="fas fa-puzzle-piece me-3"></i>Organizar Oraciones
+        </h1>
+        <p class="organize-subtitle">
+            Arrastra y suelta las partes para formar oraciones correctamente puntuadas
+        </p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row">
+        <!-- Columna principal - Juego -->
+        <div class="col-lg-8">
+            <div class="organize-container" data-aos="fade-right">
+                <!-- Header -->
+                <div class="organize-header">
+                    <div class="category-badge-large" id="categoria-organizar">
+                        <i class="fas fa-tag me-2"></i>
+                        <span>Cargando...</span>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <span class="difficulty-badge">
+                            <i class="fas fa-star me-1"></i>Dificultad: <span id="dificultad">Media</span>
+                        </span>
+                        <span class="difficulty-badge">
+                            <i class="fas fa-puzzle-piece me-1"></i>Partes: <span id="total-partes">0</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Área de juego -->
+                <div class="game-area">
+                    <!-- Partes disponibles -->
+                    <div class="parts-container" id="partes-disponibles">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-arrow-down fa-2x mb-2"></i>
+                            <p>Cargando partes...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Zona de destino -->
+                    <h6 class="mb-2">
+                        <i class="fas fa-arrow-circle-down me-2 text-primary"></i>
+                        Arma la oración aquí:
+                    </h6>
+                    <div class="drop-zone" id="zona-destino">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-hand-pointer fa-2x mb-2"></i>
+                            <p>Arrastra las partes aquí</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Barra de progreso de construcción -->
+                    <div class="progress mt-3" style="height: 5px;">
+                        <div id="construccion-progreso" class="progress-bar bg-info" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Controles -->
+                <div class="organize-controls">
+                    <button class="btn-organize btn-verify" id="btn-verificar-orden">
+                        <i class="fas fa-check-circle"></i>
+                        Verificar Orden
+                        <span class="badge bg-light text-dark ms-2">Ctrl+Enter</span>
+                    </button>
+                    
+                    <button class="btn-organize btn-reset" id="btn-reiniciar">
+                        <i class="fas fa-redo-alt"></i>
+                        Reiniciar
+                    </button>
+                    
+                    <button class="btn-organize btn-hint" id="btn-pista">
+                        <i class="fas fa-lightbulb"></i>
+                        Pista
+                    </button>
+                </div>
+                
+                <!-- Feedback -->
+                <div class="feedback-area" id="feedback-area" style="display: none;">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Ejemplo de la oración correcta (colapsable) -->
+            <div class="card mt-4" data-aos="fade-up">
+                <div class="card-header bg-primary text-white" role="button" data-bs-toggle="collapse" data-bs-target="#correctExample">
+                    <h5 class="mb-0">
+                        <i class="fas fa-eye me-2"></i>Ver ejemplo de oración correcta
+                        <i class="fas fa-chevron-down float-end"></i>
+                    </h5>
+                </div>
+                <div class="collapse" id="correctExample">
+                    <div class="card-body">
+                        <p class="mb-0" id="oracion-correcta-ejemplo">Cargando...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel lateral -->
+        <div class="col-lg-4">
+            <div class="stats-panel" data-aos="fade-left">
+                <!-- Temporizador -->
+                <div class="timer-display" id="temporizador">
+                    00:00
+                </div>
+                
+                <!-- Estadísticas rápidas -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value text-success" id="aciertos">0</div>
+                        <div class="stat-label">Aciertos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-danger" id="errores">0</div>
+                        <div class="stat-label">Errores</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-info" id="racha">0</div>
+                        <div class="stat-label">Racha</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-warning" id="precision">0%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+                
+                <!-- Barra de progreso -->
+                <div class="progress mb-4" style="height: 8px;">
+                    <div id="progreso-global" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                </div>
+                
+                <!-- Selector de categorías -->
+                <h6 class="mb-3">
+                    <i class="fas fa-filter me-2"></i>Categorías
+                </h6>
+                <div class="category-selector">
+                    {% for key, cat in categorias.items() %}
+                    <div class="category-option {% if loop.first %}selected{% endif %}" 
+                         data-categoria="{{ key }}"
+                         onclick="seleccionarCategoria('{{ key }}')">
+                        <span class="category-color" style="background: {{ colores[key] or '#667eea' }}"></span>
+                        <span class="flex-grow-1">{{ cat.nombre }}</span>
+                        <span class="badge bg-secondary" id="cat-{{ key }}-count">0</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Tips -->
+                <div class="tips-container">
+                    <h6><i class="fas fa-lightbulb text-warning me-2"></i>Consejos</h6>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-mouse-pointer"></i></span>
+                        <span>Arrastra las partes en orden</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-times-circle"></i></span>
+                        <span>Quita partes con el botón ✕</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-lightbulb"></i></span>
+                        <span>Usa la pista si te atascas</span>
+                    </div>
+                </div>
+                
+                <!-- Atajos de teclado -->
+                <div class="mt-3 small text-muted">
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+Enter</span> Verificar</p>
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+R</span> Reiniciar</p>
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+H</span> Mostrar pista</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de pista -->
+<div class="modal fade" id="hintModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-lightbulb text-warning me-2"></i>Pista
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="hint-content">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de celebración -->
+<div class="modal fade" id="celebrationModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content text-center">
+            <div class="modal-body p-4">
+                <i class="fas fa-trophy fa-4x text-warning mb-3"></i>
+                <h4 id="celebration-title">¡Correcto!</h4>
+                <p id="celebration-message">Has ordenado correctamente</p>
+                <div class="mt-3">
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+<script>
+// Colores por categoría
+const colores = {
+    'separativa': '#667eea',
+    'eliptica': '#2ecc71',
+    'vocativa': '#f39c12',
+    'enlace': '#9b59b6',
+    'puntocoma': '#e74c3c'
+};
+
+// Variables globales
+let ejercicioActual = null;
+let categoriaActual = 'separativa';
+let partesOriginales = [];
+let tiempoInicio = Date.now();
+let temporizadorInterval = null;
+let aciertos = 0;
+let errores = 0;
+let racha = 0;
+let draggedItem = null;
+
+// Inicialización
+document.addEventListener('DOMContentLoaded', function() {
+    cargarEjercicio();
+    iniciarTemporizador();
+    configurarEventListeners();
+    cargarEstadisticas();
+});
+
+// Configurar event listeners
+function configurarEventListeners() {
+    document.getElementById('btn-verificar-orden').addEventListener('click', verificarOrden);
+    document.getElementById('btn-reiniciar').addEventListener('click', reiniciarEjercicio);
+    document.getElementById('btn-pista').addEventListener('click', mostrarPista);
+    
+    // Atajos de teclado
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            verificarOrden();
+        }
+        if (e.ctrlKey && e.key === 'r') {
+            e.preventDefault();
+            reiniciarEjercicio();
+        }
+        if (e.ctrlKey && e.key === 'h') {
+            e.preventDefault();
+            mostrarPista();
+        }
+    });
+    
+    // Drag and drop events
+    const dropZone = document.getElementById('zona-destino');
+    dropZone.addEventListener('dragover', handleDragOver);
+    dropZone.addEventListener('dragleave', handleDragLeave);
+    dropZone.addEventListener('drop', handleDrop);
+}
+
+// Temporizador
+function iniciarTemporizador() {
+    if (temporizadorInterval) clearInterval(temporizadorInterval);
+    tiempoInicio = Date.now();
+    
+    temporizadorInterval = setInterval(() => {
+        const tiempo = Math.floor((Date.now() - tiempoInicio) / 1000);
+        const minutos = Math.floor(tiempo / 60);
+        const segundos = tiempo % 60;
+        document.getElementById('temporizador').textContent = 
+            `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+// Cargar ejercicio
+async function cargarEjercicio() {
+    try {
+        const response = await fetch(`/api/organizar/${categoriaActual}`);
+        const data = await response.json();
+        
+        if (response.ok) {
+            ejercicioActual = data;
+            partesOriginales = [...data.partes];
+            actualizarUI(data);
+        }
+    } catch (error) {
+        console.error('Error cargando ejercicio:', error);
+        mostrarError('No se pudo cargar el ejercicio');
+    }
+}
+
+// Actualizar UI
+function actualizarUI(data) {
+    document.getElementById('categoria-organizar').querySelector('span').textContent = data.categoria;
+    document.getElementById('total-partes').textContent = data.partes.length;
+    document.getElementById('oracion-correcta-ejemplo').textContent = data.correcta;
+    
+    // Actualizar header color
+    document.querySelector('.organize-header').style.background = 
+        `linear-gradient(135deg, ${colores[categoriaActual]} 0%, #f5576c 100%)`;
+    
+    // Crear partes arrastrables
+    const container = document.getElementById('partes-disponibles');
+    container.innerHTML = '';
+    
+    data.partes.forEach((parte, index) => {
+        const elemento = crearElementoArrastrable(parte, index);
+        container.appendChild(elemento);
+    });
+    
+    // Limpiar zona de destino
+    const dropZone = document.getElementById('zona-destino');
+    dropZone.innerHTML = `
+        <div class="text-center text-muted py-4">
+            <i class="fas fa-hand-pointer fa-2x mb-2"></i>
+            <p>Arrastra las partes aquí</p>
+        </div>
+    `;
+    dropZone.classList.remove('has-items');
+    
+    document.getElementById('construccion-progreso').style.width = '0%';
+    document.getElementById('feedback-area').style.display = 'none';
+}
+
+// Crear elemento arrastrable
+function crearElementoArrastrable(texto, index) {
+    const div = document.createElement('div');
+    div.className = 'draggable-part';
+    div.textContent = texto;
+    div.draggable = true;
+    div.dataset.parte = texto;
+    div.dataset.index = index;
+    
+    div.addEventListener('dragstart', (e) => {
+        div.classList.add('dragging');
+        draggedItem = div;
+        e.dataTransfer.setData('text/plain', texto);
+    });
+    
+    div.addEventListener('dragend', () => {
+        div.classList.remove('dragging');
+    });
+    
+    return div;
+}
+
+// Drag over handler
+function handleDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('active');
+}
+
+// Drag leave handler
+function handleDragLeave(e) {
+    e.currentTarget.classList.remove('active');
+}
+
+// Drop handler
+function handleDrop(e) {
+    e.preventDefault();
+    const dropZone = e.currentTarget;
+    dropZone.classList.remove('active');
+    
+    if (draggedItem) {
+        // Remover placeholder
+        if (dropZone.children.length === 1 && dropZone.children[0].tagName === 'DIV' && 
+            dropZone.children[0].classList.contains('text-center')) {
+            dropZone.innerHTML = '';
+        }
+        
+        // Crear elemento colocado
+        const droppedElement = crearElementoColocado(draggedItem.textContent);
+        dropZone.appendChild(droppedElement);
+        dropZone.classList.add('has-items');
+        
+        // Eliminar original
+        draggedItem.remove();
+        draggedItem = null;
+        
+        // Actualizar progreso
+        actualizarProgresoConstruccion();
+    }
+}
+
+// Crear elemento colocado
+function crearElementoColocado(texto) {
+    const container = document.createElement('div');
+    container.className = 'dropped-part';
+    
+    const span = document.createElement('span');
+    span.textContent = texto;
+    
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-btn';
+    removeBtn.innerHTML = '✕';
+    removeBtn.onclick = function() {
+        devolverParte(container, texto);
+    };
+    
+    container.appendChild(span);
+    container.appendChild(removeBtn);
+    
+    return container;
+}
+
+// Devolver parte a disponibles
+function devolverParte(elemento, texto) {
+    elemento.remove();
+    
+    // Crear nuevo elemento arrastrable
+    const nuevoElemento = crearElementoArrastrable(texto, partesOriginales.indexOf(texto));
+    document.getElementById('partes-disponibles').appendChild(nuevoElemento);
+    
+    // Verificar si zona de destino quedó vacía
+    const dropZone = document.getElementById('zona-destino');
+    if (dropZone.children.length === 0) {
+        dropZone.innerHTML = `
+            <div class="text-center text-muted py-4">
+                <i class="fas fa-hand-pointer fa-2x mb-2"></i>
+                <p>Arrastra las partes aquí</p>
+            </div>
+        `;
+        dropZone.classList.remove('has-items');
+    }
+    
+    actualizarProgresoConstruccion();
+}
+
+// Actualizar progreso de construcción
+function actualizarProgresoConstruccion() {
+    const partesColocadas = document.getElementById('zona-destino').children.length;
+    const totalPartes = partesOriginales.length;
+    const progreso = (partesColocadas / totalPartes) * 100;
+    
+    document.getElementById('construccion-progreso').style.width = progreso + '%';
+}
+
+// Verificar orden
+async function verificarOrden() {
+    const dropZone = document.getElementById('zona-destino');
+    const orden = Array.from(dropZone.querySelectorAll('.dropped-part span'))
+        .map(span => span.textContent);
+    
+    if (orden.length === 0) {
+        mostrarAdvertencia('Arrastra las partes al área de destino');
+        return;
+    }
+    
+    const esCorrecto = orden.join(' ') === ejercicioActual.correcta;
+    
+    if (esCorrecto) {
+        aciertos++;
+        racha++;
+        actualizarEstadisticas();
+        mostrarFeedback('correcto');
+        celebrarExito();
+        
+        // Actualizar en servidor
+        await fetch('/api/organizar/verificar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                orden: orden,
+                correcta: ejercicioActual.correcta,
+                categoria: categoriaActual
+            })
+        });
+        
+        // Cargar nuevo ejercicio después de 2 segundos
+        setTimeout(() => {
+            cargarEjercicio();
+        }, 2000);
+    } else {
+        errores++;
+        racha = 0;
+        actualizarEstadisticas();
+        mostrarFeedback('incorrecto');
+        dropZone.classList.add('shake-animation');
+        setTimeout(() => dropZone.classList.remove('shake-animation'), 300);
+    }
+}
+
+// Mostrar feedback
+function mostrarFeedback(tipo) {
+    const feedbackArea = document.getElementById('feedback-area');
+    feedbackArea.style.display = 'block';
+    
+    const mensaje = tipo === 'correcto' 
+        ? '¡Excelente! Has ordenado correctamente la oración.'
+        : `Orden incorrecto. La oración correcta es: "${ejercicioActual.correcta}"`;
+    
+    feedbackArea.innerHTML = `
+        <div class="feedback-card feedback-${tipo}">
+            <div class="d-flex align-items-center">
+                <span class="fs-1 me-3">${tipo === 'correcto' ? '✅' : '❌'}</span>
+                <div>
+                    <h5 class="mb-2">${tipo === 'correcto' ? '¡Correcto!' : 'Incorrecto'}</h5>
+                    <p class="mb-0">${mensaje}</p>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Actualizar estadísticas
+function actualizarEstadisticas() {
+    document.getElementById('aciertos').textContent = aciertos;
+    document.getElementById('errores').textContent = errores;
+    document.getElementById('racha').textContent = racha;
+    
+    const total = aciertos + errores;
+    const precision = total > 0 ? Math.round((aciertos / total) * 100) : 0;
+    document.getElementById('precision').textContent = precision + '%';
+    
+    // Actualizar barra de progreso global
+    document.getElementById('progreso-global').style.width = precision + '%';
+    
+    // Guardar en localStorage
+    guardarEstadisticas();
+}
+
+// Guardar estadísticas
+function guardarEstadisticas() {
+    localStorage.setItem('organizar_aciertos', aciertos);
+    localStorage.setItem('organizar_errores', errores);
+}
+
+// Cargar estadísticas
+function cargarEstadisticas() {
+    aciertos = parseInt(localStorage.getItem('organizar_aciertos') || '0');
+    errores = parseInt(localStorage.getItem('organizar_errores') || '0');
+    actualizarEstadisticas();
+}
+
+// Mostrar pista
+function mostrarPista() {
+    if (!ejercicioActual) return;
+    
+    const primeraParte = ejercicioActual.correcta.split(/[,;]/)[0];
+    
+    document.getElementById('hint-content').innerHTML = `
+        <p>La oración comienza con:</p>
+        <div class="alert alert-info p-3 text-center">
+            <strong>"${primeraParte}"</strong>
+        </div>
+        <p class="mt-3 small text-muted">
+            <i class="fas fa-lightbulb me-2"></i>
+            Las partes deben formar una oración coherente con la puntuación correcta.
+        </p>
+    `;
+    
+    new bootstrap.Modal(document.getElementById('hintModal')).show();
+}
+
+// Reiniciar ejercicio
+function reiniciarEjercicio() {
+    const dropZone = document.getElementById('zona-destino');
+    const disponibles = document.getElementById('partes-disponibles');
+    
+    // Vaciar zona de destino
+    dropZone.innerHTML = `
+        <div class="text-center text-muted py-4">
+            <i class="fas fa-hand-pointer fa-2x mb-2"></i>
+            <p>Arrastra las partes aquí</p>
+        </div>
+    `;
+    dropZone.classList.remove('has-items');
+    
+    // Recrear partes disponibles
+    disponibles.innerHTML = '';
+    ejercicioActual.partes.forEach((parte, index) => {
+        const elemento = crearElementoArrastrable(parte, index);
+        disponibles.appendChild(elemento);
+    });
+    
+    document.getElementById('construccion-progreso').style.width = '0%';
+    document.getElementById('feedback-area').style.display = 'none';
+}
+
+// Seleccionar categoría
+function seleccionarCategoria(categoria) {
+    categoriaActual = categoria;
+    
+    document.querySelectorAll('.category-option').forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    event.currentTarget.classList.add('selected');
+    
+    cargarEjercicio();
+}
+
+// Celebrar éxito
+function celebrarExito() {
+    if (racha % 3 === 0 && racha > 0) {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+        
+        const modal = new bootstrap.Modal(document.getElementById('celebrationModal'));
+        document.getElementById('celebration-title').textContent = `¡Racha de ${racha}!`;
+        document.getElementById('celebration-message').textContent = 'Sigue así, vas por buen camino';
+        modal.show();
+        setTimeout(() => modal.hide(), 2000);
+    }
+}
+
+// Mostrar advertencia
+function mostrarAdvertencia(mensaje) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Atención',
+        text: mensaje,
+        timer: 2000,
+        showConfirmButton: false
+    });
+}
+
+// Mostrar error
+function mostrarError(mensaje) {
+    Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: mensaje,
+        confirmButtonColor: '#f5576c'
+    });
+}
+</script>
+{% endblock %}

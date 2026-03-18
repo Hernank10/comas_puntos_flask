@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "categoria": "separativa",
+    "pregunta": "¿Cuándo se usa la coma separativa?",
+    "respuesta": "Para separar dos oraciones completas unidas por la conjunción 'y' cuando cada una tiene su propio verbo",
+    "ejemplo": "El equipo ganó, y los jugadores celebraron."
+  },
+  {
+    "id": 2,
+    "categoria": "separativa",
+    "pregunta": "¿Qué indica la coma separativa?",
+    "respuesta": "Indica una pausa entre dos oraciones independientes que están relacionadas temáticamente",
+    "ejemplo": "Estudié toda la noche, y aprobé el examen."
+  },
+  {
+    "id": 3,
+    "categoria": "separativa",
+    "pregunta": "¿Puede usarse la coma separativa con otros conectores además de 'y'?",
+    "respuesta": "Sí, también puede usarse con 'pero', 'aunque', 'sin embargo', cuando unen oraciones completas",
+    "ejemplo": "Quería ir al cine, pero no tenía dinero."
+  },
+  {
+    "id": 4,
+    "categoria": "separativa",
+    "pregunta": "¿Qué es la elipsis en la coma separativa?",
+    "respuesta": "Cuando el verbo se omite en la segunda oración y se reemplaza por una coma",
+    "ejemplo": "María estudia medicina, y su hermano, derecho."
+  },
+  {
+    "id": 5,
+    "categoria": "separativa",
+    "pregunta": "¿Cuál es la diferencia entre coma separativa y punto y coma?",
+    "respuesta": "La coma separativa usa 'y' como nexo; el punto y coma no necesita conjunción",
+    "ejemplo": "Coma: Llegué, y me fui. Punto y coma: Llegué; me fui."
+  },
+  {
+    "id": 6,
+    "categoria": "separativa",
+    "pregunta": "¿Se puede omitir la coma separativa?",
+    "respuesta": "Solo cuando las oraciones son muy cortas o están estrechamente relacionadas",
+    "ejemplo": "Llegó y se fue. (sin coma) vs Llegó temprano, y se fue tarde. (con coma)"
+  },
+  {
+    "id": 7,
+    "categoria": "separativa",
+    "pregunta": "¿Qué pasa si hay más de dos oraciones?",
+    "respuesta": "Se usa coma antes de cada 'y' que une oraciones completas",
+    "ejemplo": "Pensé, y reflexioné, y decidí actuar."
+  },
+  {
+    "id": 8,
+    "categoria": "separativa",
+    "pregunta": "¿Cómo se diferencia de la coma enumerativa?",
+    "respuesta": "La enumerativa separa elementos de una lista; la separativa, oraciones completas",
+    "ejemplo": "Enumerativa: Compré pan, leche, huevos. Separativa: Compré pan, y leche, y huevos."
+  },
+  {
+    "id": 9,
+    "categoria": "separativa",
+    "pregunta": "¿Qué son las oraciones coordinadas?",
+    "respuesta": "Oraciones independientes unidas por conjunciones como 'y', 'pero', 'o'",
+    "ejemplo": "Estudia, pero no aprueba."
+  },
+  {
+    "id": 10,
+    "categoria": "separativa",
+    "pregunta": "¿Cómo se usa con 'pero'?",
+    "respuesta": "Igual que con 'y': siempre que haya dos verbos diferentes",
+    "ejemplo": "Quiso ir, pero no pudo."
+  },
+  {
+    "id": 11,
+    "categoria": "separativa",
+    "pregunta": "¿Cuándo NO usar coma antes de 'y'?",
+    "respuesta": "Cuando el sujeto es el mismo o la acción es continua",
+    "ejemplo": "Compró pan y leche. (sin coma)"
+  },
+  {
+    "id": 12,
+    "categoria": "separativa",
+    "pregunta": "¿Qué pasa si la oración es muy larga?",
+    "respuesta": "La coma separativa ayuda a organizar ideas complejas",
+    "ejemplo": "El proyecto, que comenzó en enero, tuvo retrasos, y el equipo, aunque trabajó duro, no cumplió."
+  },
+  {
+    "id": 13,
+    "categoria": "separativa",
+    "pregunta": "¿Puede haber elipsis en ambas partes?",
+    "respuesta": "Sí, en estructuras paralelas complejas",
+    "ejemplo": "Unos estudian, y otros, trabajan."
+  },
+  {
+    "id": 14,
+    "categoria": "separativa",
+    "pregunta": "¿Qué función tiene la coma en 'Juan canta, y María baila'?",
+    "respuesta": "Separa dos acciones diferentes realizadas por sujetos diferentes",
+    "ejemplo": "Juan canta, y María baila."
+  },
+  {
+    "id": 15,
+    "categoria": "separativa",
+    "pregunta": "¿Es correcto 'Llegué, y me fui'?",
+    "respuesta": "Sí, aunque sean oraciones cortas, la coma es aceptable para enfatizar el contraste",
+    "ejemplo": "Llegué, y me fui inmediatamente."
+  },
+  {
+    "id": 16,
+    "categoria": "separativa",
+    "pregunta": "¿Qué indica la coma en 'Estudia, y trabaja'?",
+    "respuesta": "Indica que son dos actividades distintas que realiza la misma persona",
+    "ejemplo": "Estudia, y trabaja al mismo tiempo."
+  },
+  {
+    "id": 17,
+    "categoria": "separativa",
+    "pregunta": "¿Se usa coma con 'ni'?",
+    "respuesta": "Sí, cuando 'ni' introduce oraciones completas con verbos diferentes",
+    "ejemplo": "No estudia, ni trabaja."
+  },
+  {
+    "id": 18,
+    "categoria": "separativa",
+    "pregunta": "¿Qué pasa con 'o'?",
+    "respuesta": "Similar a 'y', se usa coma cuando introduce opciones con verbos diferentes",
+    "ejemplo": "Vienes tú, o voy yo."
+  },
+  {
+    "id": 19,
+    "categoria": "separativa",
+    "pregunta": "¿Puede omitirse el sujeto en la segunda parte?",
+    "respuesta": "Sí, cuando es el mismo sujeto, pero el verbo debe ser diferente",
+    "ejemplo": "Cantó, y bailó toda la noche."
+  },
+  {
+    "id": 20,
+    "categoria": "separativa",
+    "pregunta": "¿Cómo se llama la estructura 'Unos... otros...'?",
+    "respuesta": "Estructura distributiva, que a menudo lleva coma separativa",
+    "ejemplo": "Unos ríen, y otros lloran."
+  },
+  {
+    "id": 21,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué es la coma elíptica?",
+    "respuesta": "Una coma que reemplaza un verbo omitido en estructuras paralelas o comparativas",
+    "ejemplo": "Einstein, genio del siglo XX; Marie Curie, pionera de la radioactividad."
+  },
+  {
+    "id": 22,
+    "categoria": "eliptica",
+    "pregunta": "¿Dónde se usa frecuentemente la coma elíptica?",
+    "respuesta": "En titulares, definiciones, eslóganes y estructuras comparativas",
+    "ejemplo": "París, ciudad de la luz."
+  },
+  {
+    "id": 23,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué verbo se omite comúnmente con coma elíptica?",
+    "respuesta": "Verbos como 'es', 'son', 'está', 'están', 'hace'",
+    "ejemplo": "En enero, frío intenso (hace); en julio, calor (hace)."
+  },
+  {
+    "id": 24,
+    "categoria": "eliptica",
+    "pregunta": "¿Cómo se identifica una coma elíptica?",
+    "respuesta": "Porque al leer, se sobreentiende el verbo que falta sin necesidad de mencionarlo",
+    "ejemplo": "Los lunes, gimnasio; los miércoles, piscina."
+  },
+  {
+    "id": 25,
+    "categoria": "eliptica",
+    "pregunta": "¿Puede haber múltiples comas elípticas en una oración?",
+    "respuesta": "Sí, en enumeraciones o series donde se repite la misma estructura",
+    "ejemplo": "El amor, ciego; la amistad, vidente; la esperanza, eterna."
+  },
+  {
+    "id": 26,
+    "categoria": "eliptica",
+    "pregunta": "¿Es obligatoria la coma elíptica?",
+    "respuesta": "Sí, cuando se omite el verbo para evitar repetición, debe marcarse con coma",
+    "ejemplo": "Incorrecto: Yo estudio medicina mi hermano derecho. Correcto: Yo estudio medicina, y mi hermano, derecho."
+  },
+  {
+    "id": 27,
+    "categoria": "eliptica",
+    "pregunta": "¿Dónde NUNCA se usa coma elíptica?",
+    "respuesta": "Cuando el verbo omitido no está claramente sobreentendido",
+    "ejemplo": "Incorrecto: Juan, alto; Pedro, bajo. (¿qué hacen?)"
+  },
+  {
+    "id": 28,
+    "categoria": "eliptica",
+    "pregunta": "¿Se usa en refranes?",
+    "respuesta": "Sí, muchos refranes tienen estructura elíptica",
+    "ejemplo": "A buen entendedor, pocas palabras."
+  },
+  {
+    "id": 29,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué verbos se omiten en 'Primero, lo uno; segundo, lo otro'?",
+    "respuesta": "Se omite 'hay que hacer' o 'es' en cada caso",
+    "ejemplo": "Primero, estudiar; segundo, practicar."
+  },
+  {
+    "id": 30,
+    "categoria": "eliptica",
+    "pregunta": "¿Cómo se usa en titulares periodísticos?",
+    "respuesta": "Para dar concisión y énfasis, omitiendo verbos copulativos",
+    "ejemplo": "Gobierno, optimista; oposición, crítica."
+  },
+  {
+    "id": 31,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué significa 'Madrid, capital de España'?",
+    "respuesta": "Significa 'Madrid es la capital de España' con verbo omitido",
+    "ejemplo": "Madrid, capital de España; Barcelona, capital de Cataluña."
+  },
+  {
+    "id": 32,
+    "categoria": "eliptica",
+    "pregunta": "¿Se usa en poesía?",
+    "respuesta": "Sí, para lograr efectos rítmicos y concisión lírica",
+    "ejemplo": "El viento, susurro; la noche, misterio."
+  },
+  {
+    "id": 33,
+    "categoria": "eliptica",
+    "pregunta": "¿Cómo se usa en comparaciones?",
+    "respuesta": "Para evitar repetir el verbo en el segundo término",
+    "ejemplo": "Juan trabaja mucho, y Pedro, poco."
+  },
+  {
+    "id": 34,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué función tiene en 'Unos por aquí, otros por allá'?",
+    "respuesta": "Omite el verbo 'van' para dar agilidad a la expresión",
+    "ejemplo": "Unos por aquí, otros por allá."
+  },
+  {
+    "id": 35,
+    "categoria": "eliptica",
+    "pregunta": "¿Se usa en descripciones?",
+    "respuesta": "Sí, para crear ritmo y paralelismo descriptivo",
+    "ejemplo": "El cielo, azul; el mar, turquesa; la arena, blanca."
+  },
+  {
+    "id": 36,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué verbo se omite en 'A cada cual, lo suyo'?",
+    "respuesta": "Se omite 'hay que dar' o 'corresponde'",
+    "ejemplo": "A cada cual, lo suyo."
+  },
+  {
+    "id": 37,
+    "categoria": "eliptica",
+    "pregunta": "¿Cómo se usa en horarios?",
+    "respuesta": "Para indicar actividades sin repetir el verbo",
+    "ejemplo": "Lunes, matemáticas; martes, lengua; miércoles, historia."
+  },
+  {
+    "id": 38,
+    "categoria": "eliptica",
+    "pregunta": "¿Se puede usar con adjetivos?",
+    "respuesta": "Sí, omitiendo el verbo ser o estar",
+    "ejemplo": "La casa, grande; el jardín, pequeño."
+  },
+  {
+    "id": 39,
+    "categoria": "eliptica",
+    "pregunta": "¿Qué significa 'El problema, la falta de tiempo'?",
+    "respuesta": "Significa 'El problema es la falta de tiempo'",
+    "ejemplo": "El problema, la falta de tiempo; la solución, organizarse."
+  },
+  {
+    "id": 40,
+    "categoria": "eliptica",
+    "pregunta": "¿Cómo se usa en resultados deportivos?",
+    "respuesta": "Para dar resultados de forma concisa",
+    "ejemplo": "Real Madrid, 2; Barcelona, 1."
+  },
+  {
+    "id": 41,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué es la coma vocativa?",
+    "respuesta": "Una coma que aísla el nombre o expresión con que nos dirigimos a alguien",
+    "ejemplo": "Carlos, ¿puedes ayudarme?"
+  },
+  {
+    "id": 42,
+    "categoria": "vocativa",
+    "pregunta": "¿Dónde puede colocarse el vocativo en la oración?",
+    "respuesta": "Al inicio, en medio o al final, siempre separado por comas",
+    "ejemplo": "Al inicio: Juan, ven aquí. Medio: Ven, Juan, aquí. Final: Ven aquí, Juan."
+  },
+  {
+    "id": 43,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué ocurre si se omite la coma vocativa?",
+    "respuesta": "Puede cambiar completamente el significado de la oración",
+    "ejemplo": "Marcela explica (ella explica) vs Marcela, explica (tú explica)"
+  },
+  {
+    "id": 44,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa la coma vocativa en preguntas?",
+    "respuesta": "Si el vocativo va antes, fuera de los signos; si va después, dentro",
+    "ejemplo": "Antes: Juan, ¿vienes? Después: ¿Vienes, Juan?"
+  },
+  {
+    "id": 45,
+    "categoria": "vocativa",
+    "pregunta": "¿Puede haber múltiples vocativos?",
+    "respuesta": "Sí, se separan con comas entre sí y del resto de la oración",
+    "ejemplo": "Oiga, joven, ¿me podría decir la hora, por favor?"
+  },
+  {
+    "id": 46,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se escribe un saludo de carta con vocativo?",
+    "respuesta": "Estimado Juan: (dos puntos) o Estimado Juan, (coma) según el estilo",
+    "ejemplo": "Querido amigo: Te escribo para..."
+  },
+  {
+    "id": 47,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué vocativos son más comunes?",
+    "respuesta": "Nombres propios, títulos (doctor, profesor), términos afectivos (amor, cariño)",
+    "ejemplo": "Profesora, ¿puede repetir la pregunta?"
+  },
+  {
+    "id": 48,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa en oraciones exclamativas?",
+    "respuesta": "El vocativo también va entre comas o al inicio/final",
+    "ejemplo": "¡Qué alegría verte, amigo!"
+  },
+  {
+    "id": 49,
+    "categoria": "vocativa",
+    "pregunta": "¿Se usa en contextos formales?",
+    "respuesta": "Sí, especialmente con títulos y cargos",
+    "ejemplo": "Señor presidente, permítame hablar."
+  },
+  {
+    "id": 50,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa en redes sociales?",
+    "respuesta": "Igual que en cualquier texto: @usuario, ¿qué opinas?",
+    "ejemplo": "@maria, ¿viste el mensaje?"
+  },
+  {
+    "id": 51,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué pasa si el vocativo es muy largo?",
+    "respuesta": "Igual se aísla con comas, aunque sea una frase completa",
+    "ejemplo": "Mi querido amigo de toda la vida, ¿cómo estás?"
+  },
+  {
+    "id": 52,
+    "categoria": "vocativa",
+    "pregunta": "¿Se usa en discursos?",
+    "respuesta": "Sí, para dirigirse a la audiencia",
+    "ejemplo": "Ciudadanos, ha llegado el momento de actuar."
+  },
+  {
+    "id": 53,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa en poesía?",
+    "respuesta": "Para crear cercanía con el lector o con un destinatario imaginario",
+    "ejemplo": "Rosa, siempre rosa, ¿dónde estás?"
+  },
+  {
+    "id": 54,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué función tiene en 'Dime, Pedro, qué piensas'?",
+    "respuesta": "Aislar al interlocutor en medio de la oración",
+    "ejemplo": "Dime, Pedro, qué piensas."
+  },
+  {
+    "id": 55,
+    "categoria": "vocativa",
+    "pregunta": "¿Se usa con nombres de mascotas?",
+    "respuesta": "Sí, igual que con personas",
+    "ejemplo": "Luna, ven aquí."
+  },
+  {
+    "id": 56,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa en instrucciones?",
+    "respuesta": "Para dirigirse directamente a quien debe ejecutarlas",
+    "ejemplo": "Tú, Juan, haz esto; tú, María, haz lo otro."
+  },
+  {
+    "id": 57,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué pasa en 'Vosotros, los que estáis aquí, escuchad'?",
+    "respuesta": "El vocativo incluye una frase explicativa, todo entre comas",
+    "ejemplo": "Vosotros, los que estáis aquí, escuchad."
+  },
+  {
+    "id": 58,
+    "categoria": "vocativa",
+    "pregunta": "¿Se usa en rezos?",
+    "respuesta": "Sí, para dirigirse a seres divinos",
+    "ejemplo": "Señor, ten piedad de nosotros."
+  },
+  {
+    "id": 59,
+    "categoria": "vocativa",
+    "pregunta": "¿Cómo se usa en canciones?",
+    "respuesta": "Frecuentemente en estribillos para dirigirse a alguien",
+    "ejemplo": "Amigo, ¿dónde estás?"
+  },
+  {
+    "id": 60,
+    "categoria": "vocativa",
+    "pregunta": "¿Qué función tiene en 'Señores, pasen y vean'?",
+    "respuesta": "Llamar la atención del público",
+    "ejemplo": "Señores, pasen y vean."
+  },
+  {
+    "id": 61,
+    "categoria": "enlace",
+    "pregunta": "¿Qué es la coma de enlace?",
+    "respuesta": "Una coma que se coloca después de conectores o marcadores discursivos al inicio de oración",
+    "ejemplo": "Sin embargo, no todos estuvieron de acuerdo."
+  },
+  {
+    "id": 62,
+    "categoria": "enlace",
+    "pregunta": "¿Qué conectores requieren coma de enlace?",
+    "respuesta": "Conectores como: sin embargo, no obstante, por lo tanto, así mismo, además, en conclusión",
+    "ejemplo": "Por lo tanto, es necesario revisar las políticas."
+  },
+  {
+    "id": 63,
+    "categoria": "enlace",
+    "pregunta": "¿Cuál es la función de la coma de enlace?",
+    "respuesta": "Marcar la relación lógica entre párrafos u oraciones",
+    "ejemplo": "Primero, analizamos; luego, concluimos; finalmente, actuamos."
+  },
+  {
+    "id": 64,
+    "categoria": "enlace",
+    "pregunta": "¿Siempre se usa coma después de conectores?",
+    "respuesta": "Sí, cuando inician oración. Si van en medio, van entre comas",
+    "ejemplo": "Decidimos, sin embargo, continuar."
+  },
+  {
+    "id": 65,
+    "categoria": "enlace",
+    "pregunta": "¿Qué conectores de conclusión existen?",
+    "respuesta": "Por lo tanto, en conclusión, por ende, en consecuencia, así pues",
+    "ejemplo": "En conclusión, debemos actuar ya."
+  },
+  {
+    "id": 66,
+    "categoria": "enlace",
+    "pregunta": "¿Qué son los marcadores de orden?",
+    "respuesta": "Conectores que estructuran el discurso: primero, segundo, finalmente",
+    "ejemplo": "Primero, analicemos; segundo, concluyamos."
+  },
+  {
+    "id": 67,
+    "categoria": "enlace",
+    "pregunta": "¿Qué son los marcadores de adición?",
+    "respuesta": "Conectores que añaden información: además, también, asimismo",
+    "ejemplo": "Además, el informe incluye datos relevantes."
+  },
+  {
+    "id": 68,
+    "categoria": "enlace",
+    "pregunta": "¿Qué son los marcadores de contraste?",
+    "respuesta": "Conectores que oponen ideas: sin embargo, no obstante, por el contrario",
+    "ejemplo": "No obstante, los resultados mejoraron."
+  },
+  {
+    "id": 69,
+    "categoria": "enlace",
+    "pregunta": "¿Puede haber coma después de 'y'?",
+    "respuesta": "No, 'y' es conjunción, no conector discursivo; no lleva coma después",
+    "ejemplo": "Incorrecto: Y, además... Correcto: Y además..."
+  },
+  {
+    "id": 70,
+    "categoria": "enlace",
+    "pregunta": "¿Qué conectores de causa existen?",
+    "respuesta": "Porque, ya que, puesto que, debido a que",
+    "ejemplo": "Ya que es tarde, nos vamos."
+  },
+  {
+    "id": 71,
+    "categoria": "enlace",
+    "pregunta": "¿Cómo se usa 'por ejemplo'?",
+    "respuesta": "Siempre seguido de coma cuando inicia oración",
+    "ejemplo": "Por ejemplo, el caso de Noruega es ilustrativo."
+  },
+  {
+    "id": 72,
+    "categoria": "enlace",
+    "pregunta": "¿Qué es 'es decir'?",
+    "respuesta": "Un conector explicativo que siempre lleva coma después",
+    "ejemplo": "Es decir, no podemos aceptar esas condiciones."
+  },
+  {
+    "id": 73,
+    "categoria": "enlace",
+    "pregunta": "¿Cómo se usa 'en otras palabras'?",
+    "respuesta": "Como conector reformulativo, seguido de coma",
+    "ejemplo": "En otras palabras, debemos empezar de cero."
+  },
+  {
+    "id": 74,
+    "categoria": "enlace",
+    "pregunta": "¿Qué función tiene 'a propósito'?",
+    "respuesta": "Introduce un tema relacionado, seguido de coma",
+    "ejemplo": "A propósito, ¿sabes algo del proyecto?"
+  },
+  {
+    "id": 75,
+    "categoria": "enlace",
+    "pregunta": "¿Cómo se usa 'por cierto'?",
+    "respuesta": "Como marcador de digresión, seguido de coma",
+    "ejemplo": "Por cierto, ¿viste a Juan ayer?"
+  },
+  {
+    "id": 76,
+    "categoria": "enlace",
+    "pregunta": "¿Qué es 'en cualquier caso'?",
+    "respuesta": "Conector concesivo que lleva coma al inicio",
+    "ejemplo": "En cualquier caso, debemos estar preparados."
+  },
+  {
+    "id": 77,
+    "categoria": "enlace",
+    "pregunta": "¿Cómo se usa 'a pesar de todo'?",
+    "respuesta": "Como conector concesivo, seguido de coma",
+    "ejemplo": "A pesar de todo, logramos el objetivo."
+  },
+  {
+    "id": 78,
+    "categoria": "enlace",
+    "pregunta": "¿Qué función tiene 'más bien'?",
+    "respuesta": "Introduce una corrección o matiz, seguido de coma",
+    "ejemplo": "Más bien, deberíamos reconsiderarlo."
+  },
+  {
+    "id": 79,
+    "categoria": "enlace",
+    "pregunta": "¿Cómo se usa 'al contrario'?",
+    "respuesta": "Como conector de contraste, seguido de coma",
+    "ejemplo": "Al contrario, los resultados mejoraron."
+  },
+  {
+    "id": 80,
+    "categoria": "enlace",
+    "pregunta": "¿Qué es 'en definitiva'?",
+    "respuesta": "Conector de cierre que lleva coma",
+    "ejemplo": "En definitiva, el proyecto fue un éxito."
+  },
+  {
+    "id": 81,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cuándo se usa el punto y coma?",
+    "respuesta": "Para separar oraciones relacionadas sin conjunción, o elementos complejos en enumeraciones",
+    "ejemplo": "Era tarde; decidimos irnos."
+  },
+  {
+    "id": 82,
+    "categoria": "puntocoma",
+    "pregunta": "¿Qué diferencia hay entre punto y coma y punto seguido?",
+    "respuesta": "El punto y coma indica relación más estrecha entre oraciones que el punto",
+    "ejemplo": "Punto: Llovía. Nos quedamos. Punto y coma: Llovía; nos quedamos."
+  },
+  {
+    "id": 83,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cómo se usa el punto y coma en enumeraciones?",
+    "respuesta": "Para separar elementos que ya contienen comas internas",
+    "ejemplo": "Asistieron: Juan, el gerente; María, la contadora; Luis, el abogado."
+  },
+  {
+    "id": 84,
+    "categoria": "puntocoma",
+    "pregunta": "¿Puede ir punto y coma antes de un conector?",
+    "respuesta": "Sí, cuando el conector introduce una oración con cierta independencia",
+    "ejemplo": "El proyecto es ambicioso; sin embargo, es viable."
+  },
+  {
+    "id": 85,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cuándo NO se usa punto y coma?",
+    "respuesta": "No se usa entre oraciones unidas por 'y', 'ni', 'o' cuando son breves",
+    "ejemplo": "Incorrecto: Llegué; y me fui. Correcto: Llegué y me fui."
+  },
+  {
+    "id": 86,
+    "categoria": "puntocoma",
+    "pregunta": "¿Puede usarse punto y coma en poesía?",
+    "respuesta": "Sí, para crear pausas rítmicas entre versos relacionados",
+    "ejemplo": "El viento sopla; las hojas caen; todo termina."
+  },
+  {
+    "id": 87,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cuál es la diferencia con los dos puntos?",
+    "respuesta": "Los dos puntos introducen explicación o lista; el punto y coma separa",
+    "ejemplo": "Dos puntos: Compré tres cosas: pan, leche, huevos. Punto y coma: Compré pan; también leche; y huevos."
+  },
+  {
+    "id": 88,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cómo se usa en textos legales?",
+    "respuesta": "Muy frecuente para separar cláusulas complejas",
+    "ejemplo": "El acusado, presente en el juicio; el fiscal, con la acusación; el juez, dictando sentencia."
+  },
+  {
+    "id": 89,
+    "categoria": "puntocoma",
+    "pregunta": "¿Se puede usar con 'aunque'?",
+    "respuesta": "Sí, cuando introduce una oración con cierta independencia",
+    "ejemplo": "No vendrá; aunque podría cambiar de opinión."
+  },
+  {
+    "id": 90,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cuál es la regla de oro?",
+    "respuesta": "Punto y coma = pausa media entre la coma y el punto. Ni tan breve, ni tan definitiva.",
+    "ejemplo": "Piénsalo bien; no te apresures."
+  },
+  {
+    "id": 91,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cómo se usa en series de elementos?",
+    "respuesta": "Para separar elementos que tienen comas internas",
+    "ejemplo": "Visitamos París, Francia; Roma, Italia; y Madrid, España."
+  },
+  {
+    "id": 92,
+    "categoria": "puntocoma",
+    "pregunta": "¿Qué función tiene en 'Unos llegaron temprano; otros, tarde'?",
+    "respuesta": "Separa dos proposiciones y permite elipsis en la segunda",
+    "ejemplo": "Unos llegaron temprano; otros, tarde."
+  },
+  {
+    "id": 93,
+    "categoria": "puntocoma",
+    "pregunta": "¿Se usa en textos académicos?",
+    "respuesta": "Sí, especialmente en enumeraciones complejas y oraciones largas",
+    "ejemplo": "La hipótesis fue confirmada; sin embargo, se requieren más estudios."
+  },
+  {
+    "id": 94,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cómo se usa en bibliografías?",
+    "respuesta": "Para separar diferentes referencias o elementos de una misma referencia",
+    "ejemplo": "García, J. (2020); Pérez, M. (2019); López, R. (2018)"
+  },
+  {
+    "id": 95,
+    "categoria": "puntocoma",
+    "pregunta": "¿Qué pasa en 'Si vienes, te esperamos; si no, nos vamos'?",
+    "respuesta": "El punto y coma separa dos oraciones condicionales relacionadas",
+    "ejemplo": "Si vienes, te esperamos; si no, nos vamos."
+  },
+  {
+    "id": 96,
+    "categoria": "puntocoma",
+    "pregunta": "¿Se usa en refranes?",
+    "respuesta": "Sí, en refranes con estructura bimembre",
+    "ejemplo": "Ojos que no ven; corazón que no siente."
+  },
+  {
+    "id": 97,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cómo se usa en cartas formales?",
+    "respuesta": "Para separar diferentes puntos en una enumeración",
+    "ejemplo": "Solicito: 1) aumento de sueldo; 2) más vacaciones; 3) horario flexible."
+  },
+  {
+    "id": 98,
+    "categoria": "puntocoma",
+    "pregunta": "¿Qué diferencia hay con la coma?",
+    "respuesta": "El punto y coma indica una pausa mayor que la coma pero menor que el punto",
+    "ejemplo": "Llegué, vi, vencí. (coma) vs Llegué; vi todo; vencí. (punto y coma)"
+  },
+  {
+    "id": 99,
+    "categoria": "puntocoma",
+    "pregunta": "¿Se usa en titulares?",
+    "respuesta": "Raramente, porque los titulares buscan concisión",
+    "ejemplo": "Crisis económica; soluciones políticas (poco común)"
+  },
+  {
+    "id": 100,
+    "categoria": "puntocoma",
+    "pregunta": "¿Cuál es el error más común?",
+    "respuesta": "Usarlo donde debería ir coma, o viceversa",
+    "ejemplo": "Incorrecto: Compré pan, leche, y huevos; (sobra punto y coma) Correcto: Compré pan, leche y huevos."
+  }
+]

@@ -1,0 +1,825 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión - Comas y Puntos{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .login-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.2;
+    }
+    
+    .login-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .login-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    /* Contenedor principal */
+    .auth-container {
+        max-width: 500px;
+        margin: -50px auto 50px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    /* Tarjeta de login */
+    .login-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+        animation: slideUp 0.5s ease-out;
+    }
+    
+    .login-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+    }
+    
+    .login-header::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        border: 4px solid white;
+    }
+    
+    .login-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2.5rem;
+        border: 3px solid rgba(255,255,255,0.5);
+        backdrop-filter: blur(5px);
+    }
+    
+    .login-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .login-header p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+    
+    /* Cuerpo del formulario */
+    .login-body {
+        padding: 40px 30px;
+    }
+    
+    /* Campos del formulario */
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+    }
+    
+    .input-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        color: #667eea;
+        font-size: 1.1rem;
+        z-index: 10;
+        transition: all 0.3s;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 15px 15px 15px 45px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        background: white;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+    
+    .form-control.is-invalid {
+        border-color: #dc3545;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 20px;
+    }
+    
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 10;
+        transition: all 0.3s;
+    }
+    
+    .password-toggle:hover {
+        color: #667eea;
+    }
+    
+    /* Recordar contraseña */
+    .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+    
+    .remember-me input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #667eea;
+    }
+    
+    .forgot-password {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+    
+    .forgot-password:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+    
+    /* Botón de submit */
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-submit::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-submit:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-submit:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+    
+    /* Separador */
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 30px 0;
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .divider span {
+        padding: 0 15px;
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    /* Botones sociales */
+    .social-login {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .social-btn {
+        padding: 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        background: white;
+        color: #333;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .social-btn:hover {
+        background: #f8f9fa;
+        transform: translateY(-2px);
+        border-color: #667eea;
+    }
+    
+    .social-btn.google:hover { border-color: #DB4437; color: #DB4437; }
+    .social-btn.facebook:hover { border-color: #4267B2; color: #4267B2; }
+    .social-btn.github:hover { border-color: #333; color: #333; }
+    
+    /* Enlace de registro */
+    .register-link {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+    }
+    
+    .register-link a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .register-link a:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+    
+    /* Mensajes de error */
+    .error-message {
+        background: #fee;
+        color: #dc3545;
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: shake 0.5s;
+        border-left: 4px solid #dc3545;
+    }
+    
+    .field-error {
+        color: #dc3545;
+        font-size: 0.8rem;
+        margin-top: 5px;
+        display: block;
+    }
+    
+    /* Animaciones */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+    
+    /* Loading spinner */
+    .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Dark mode */
+    [data-bs-theme="dark"] .login-card {
+        background: #2c3e50;
+    }
+    
+    [data-bs-theme="dark"] .form-label {
+        color: #ecf0f1;
+    }
+    
+    [data-bs-theme="dark"] .form-control {
+        background: #34495e;
+        border-color: #4a5568;
+        color: #ecf0f1;
+    }
+    
+    [data-bs-theme="dark"] .form-control:focus {
+        border-color: #667eea;
+    }
+    
+    [data-bs-theme="dark"] .social-btn {
+        background: #34495e;
+        border-color: #4a5568;
+        color: #ecf0f1;
+    }
+    
+    [data-bs-theme="dark"] .social-btn:hover {
+        background: #3d566e;
+    }
+    
+    [data-bs-theme="dark"] .divider span {
+        color: #bdc3c7;
+    }
+    
+    [data-bs-theme="dark"] .divider::before,
+    [data-bs-theme="dark"] .divider::after {
+        border-color: #4a5568;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .login-title {
+            font-size: 2rem;
+        }
+        
+        .auth-container {
+            margin: -30px 20px 30px;
+        }
+        
+        .login-header {
+            padding: 30px 20px;
+        }
+        
+        .login-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .login-body {
+            padding: 30px 20px;
+        }
+        
+        .social-login {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-options {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="login-hero text-center" data-aos="fade-down">
+    <div class="container">
+        <h1 class="login-title">
+            <i class="fas fa-book-open me-3"></i>Comas y Puntos
+        </h1>
+        <p class="login-subtitle">
+            Tu plataforma interactiva para dominar la puntuación en español
+        </p>
+    </div>
+</section>
+
+<!-- Contenedor del formulario -->
+<div class="auth-container">
+    <div class="login-card" data-aos="fade-up">
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <h2>¡Bienvenido de nuevo!</h2>
+            <p>Inicia sesión para continuar tu aprendizaje</p>
+        </div>
+        
+        <div class="login-body">
+            <!-- Mensajes flash -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="error-message animate__animated animate__fadeIn">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>{{ message }}</span>
+                            <button type="button" class="btn-close ms-auto" onclick="this.parentElement.remove()"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Formulario de login -->
+            <form method="POST" id="loginForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="username">
+                        <i class="fas fa-user me-2"></i>Usuario o Email
+                    </label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="form-control" id="username" name="username" 
+                               placeholder="Ingresa tu usuario o email" required autofocus>
+                    </div>
+                    <small class="field-error" id="usernameError"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-lock me-2"></i>Contraseña
+                    </label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="Ingresa tu contraseña" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                    <small class="field-error" id="passwordError"></small>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember" id="remember">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="showForgotPassword()">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-text">Iniciar Sesión</span>
+                    <span class="spinner" style="display: none;"></span>
+                </button>
+            </form>
+            
+            <!-- Separador -->
+            <div class="divider">
+                <span>O continúa con</span>
+            </div>
+            
+            <!-- Login social -->
+            <div class="social-login">
+                <button class="social-btn google" onclick="socialLogin('google')">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                </button>
+                <button class="social-btn facebook" onclick="socialLogin('facebook')">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </button>
+                <button class="social-btn github" onclick="socialLogin('github')">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </button>
+            </div>
+            
+            <!-- Enlace a registro -->
+            <div class="register-link">
+                <p>¿No tienes una cuenta? <a href="{{ url_for('register') }}">Regístrate gratis</a></p>
+                <small class="text-muted">Es rápido y sencillo</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tarjetas de características -->
+    <div class="row mt-5 g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="display-4 text-primary mb-3">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h5>+100 Ejercicios</h5>
+                    <p class="text-muted">Practica con ejercicios interactivos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="display-4 text-success mb-3">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5>Sigue tu Progreso</h5>
+                    <p class="text-muted">Estadísticas detalladas</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="display-4 text-info mb-3">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h5>50 Flashcards</h5>
+                    <p class="text-muted">Estudio con repaso espaciado</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de recuperación de contraseña -->
+<div class="modal fade" id="forgotModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-key me-2"></i>Recuperar Contraseña
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Ingresa tu email y te enviaremos instrucciones para restablecer tu contraseña.</p>
+                <div class="form-group mt-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="resetEmail" placeholder="tucorreo@ejemplo.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="sendResetLink()">
+                    <i class="fas fa-paper-plane me-2"></i>Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Alternar visibilidad de contraseña
+function togglePassword() {
+    const password = document.getElementById('password');
+    const icon = document.getElementById('toggleIcon');
+    
+    if (password.type === 'password') {
+        password.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        password.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+// Validación del formulario
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const spinner = submitBtn.querySelector('.spinner');
+    
+    // Resetear errores
+    document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+    document.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-invalid'));
+    
+    let isValid = true;
+    
+    // Validar usuario
+    if (!username.value.trim()) {
+        document.getElementById('usernameError').textContent = 'El usuario es requerido';
+        username.classList.add('is-invalid');
+        isValid = false;
+    }
+    
+    // Validar contraseña
+    if (!password.value) {
+        document.getElementById('passwordError').textContent = 'La contraseña es requerida';
+        password.classList.add('is-invalid');
+        isValid = false;
+    } else if (password.value.length < 6) {
+        document.getElementById('passwordError').textContent = 'La contraseña debe tener al menos 6 caracteres';
+        password.classList.add('is-invalid');
+        isValid = false;
+    }
+    
+    if (!isValid) return;
+    
+    // Mostrar loading
+    submitBtn.disabled = true;
+    btnText.style.display = 'none';
+    spinner.style.display = 'inline-block';
+    
+    try {
+        // Simular envío (reemplazar con fetch real)
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        this.submit(); // Enviar formulario real
+        
+    } catch (error) {
+        console.error('Error:', error);
+        submitBtn.disabled = false;
+        btnText.style.display = 'inline';
+        spinner.style.display = 'none';
+        
+        // Mostrar error
+        showError('Error de conexión. Intenta de nuevo.');
+    }
+});
+
+// Login social
+function socialLogin(provider) {
+    // Mostrar loading en el botón
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner"></span>';
+    btn.disabled = true;
+    
+    // Simular redirección (reemplazar con URL real)
+    setTimeout(() => {
+        window.location.href = `/auth/${provider}`;
+    }, 1000);
+}
+
+// Recuperar contraseña
+function showForgotPassword() {
+    event.preventDefault();
+    new bootstrap.Modal(document.getElementById('forgotModal')).show();
+}
+
+function sendResetLink() {
+    const email = document.getElementById('resetEmail').value;
+    
+    if (!email || !email.includes('@')) {
+        alert('Por favor ingresa un email válido');
+        return;
+    }
+    
+    // Mostrar notificación de éxito
+    showNotification('Se han enviado instrucciones a tu email', 'success');
+    
+    // Cerrar modal
+    bootstrap.Modal.getInstance(document.getElementById('forgotModal')).hide();
+}
+
+// Mostrar notificación
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type} position-fixed top-0 end-0 m-3 animate__animated animate__fadeInRight`;
+    notification.style.zIndex = '9999';
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+            <span>${message}</span>
+            <button type="button" class="btn-close ms-3" onclick="this.parentElement.parentElement.remove()"></button>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+// Mostrar error
+function showError(message) {
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message fade-in';
+    errorDiv.innerHTML = `
+        <i class="fas fa-exclamation-circle"></i>
+        <span>${message}</span>
+        <button type="button" class="btn-close ms-auto" onclick="this.parentElement.remove()"></button>
+    `;
+    
+    const form = document.getElementById('loginForm');
+    form.insertBefore(errorDiv, form.firstChild);
+}
+
+// Auto-completar demo (opcional)
+function fillDemoCredentials() {
+    document.getElementById('username').value = 'demo@comaspuntos.com';
+    document.getElementById('password').value = 'demo123';
+}
+
+// Cargar credenciales guardadas
+document.addEventListener('DOMContentLoaded', function() {
+    const remembered = localStorage.getItem('rememberedUser');
+    if (remembered) {
+        const user = JSON.parse(remembered);
+        document.getElementById('username').value = user.username;
+        document.getElementById('remember').checked = true;
+    }
+    
+    // Animar entrada
+    document.querySelector('.login-card').classList.add('animate__animated', 'animate__fadeInUp');
+});
+
+// Guardar credenciales si se selecciona "Recordarme"
+document.getElementById('loginForm').addEventListener('submit', function() {
+    if (document.getElementById('remember').checked) {
+        const username = document.getElementById('username').value;
+        localStorage.setItem('rememberedUser', JSON.stringify({ username }));
+    } else {
+        localStorage.removeItem('rememberedUser');
+    }
+});
+</script>
+{% endblock %}

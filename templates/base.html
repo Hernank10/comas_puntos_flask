@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practica el uso correcto de comas y punto y coma en español con ejercicios interactivos">
+    <meta name="keywords" content="gramática, español, comas, puntuación, ejercicios, práctica">
+    <meta name="author" content="Comas y Puntos">
+    
+    <title>{% block title %}Comas y Puntos - Práctica Gramatical{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/book.svg">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <!-- Navbar mejorada -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+                <i class="fas fa-book-open me-2"></i>Comas y Puntos
+                <span class="badge bg-warning text-dark ms-2">Beta</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarMain">
+                {% if current_user.is_authenticated %}
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if request.endpoint in ['teoria', 'practica', 'organizar'] %}active{% endif %}" 
+                           href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-graduation-cap me-1"></i>Aprender
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark animate__animated animate__fadeIn">
+                            <li><a class="dropdown-item {% if request.endpoint == 'teoria' %}active{% endif %}" href="{{ url_for('teoria') }}">
+                                <i class="fas fa-book me-2"></i>Teoría
+                            </a></li>
+                            <li><a class="dropdown-item {% if request.endpoint == 'practica' %}active{% endif %}" href="{{ url_for('practica') }}">
+                                <i class="fas fa-pencil-alt me-2"></i>Práctica
+                            </a></li>
+                            <li><a class="dropdown-item {% if request.endpoint == 'organizar' %}active{% endif %}" href="{{ url_for('organizar') }}">
+                                <i class="fas fa-sort me-2"></i>Organizar
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item {% if request.endpoint == 'flashcards' %}active{% endif %}" href="{{ url_for('flashcards') }}">
+                                <i class="fas fa-layer-group me-2"></i>Flashcards
+                            </a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'ejemplos' %}active{% endif %}" href="{{ url_for('ejemplos') }}">
+                            <i class="fas fa-plus-circle me-1"></i>Mis Ejemplos
+                            {% if current_user.custom_examples.count() > 0 %}
+                            <span class="badge bg-danger rounded-pill ms-1">{{ current_user.custom_examples.count() }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'puntuacion' %}active{% endif %}" href="{{ url_for('puntuacion') }}">
+                            <i class="fas fa-chart-bar me-1"></i>Progreso
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <!-- Notificaciones -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                                3
+                            </span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark animate__animated animate__fadeIn" style="width: 300px;">
+                            <h6 class="dropdown-header">Notificaciones</h6>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-trophy text-warning me-2"></i>
+                                <span class="small">¡Logro desbloqueado!</span>
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-chart-line text-info me-2"></i>
+                                <span class="small">Nuevo récord de racha</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-center small" href="#">Ver todas</a>
+                        </div>
+                    </li>
+                    
+                    <!-- Perfil de usuario -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>{{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark animate__animated animate__fadeIn">
+                            <li><h6 class="dropdown-header">
+                                {{ current_user.get_full_name() }}
+                                <br><small class="text-muted">{{ current_user.email }}</small>
+                            </h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-user-cog me-2"></i>Perfil
+                            </a></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-cog me-2"></i>Configuración
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                            </a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Theme toggle -->
+                    <li class="nav-item">
+                        <button class="nav-link" id="themeToggle" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+                
+                {% else %}
+                <div class="ms-auto">
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i>Iniciar Sesión
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-warning">
+                        <i class="fas fa-user-plus me-1"></i>Registrarse
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    {% if request.endpoint != 'index' and current_user.is_authenticated %}
+    <nav aria-label="breadcrumb" class="bg-light py-2 border-bottom">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {% if request.endpoint == 'teoria' %}Teoría
+                    {% elif request.endpoint == 'practica' %}Práctica
+                    {% elif request.endpoint == 'organizar' %}Organizar
+                    {% elif request.endpoint == 'flashcards' %}Flashcards
+                    {% elif request.endpoint == 'ejemplos' %}Mis Ejemplos
+                    {% elif request.endpoint == 'puntuacion' %}Puntuación
+                    {% else %}{{ request.endpoint|title }}
+                    {% endif %}
+                </li>
+            </ol>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Flash Messages mejorado -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category or 'info' }} alert-dismissible fade show animate__animated animate__fadeInDown" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% else %}info-circle{% endif %} me-2 fa-lg"></i>
+                        <div>{{ message }}</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Barra de progreso rápido (visible solo en páginas de práctica) -->
+    {% if request.endpoint in ['practica', 'organizar'] and current_user.is_authenticated %}
+    <div class="bg-primary bg-gradient py-2">
+        <div class="container">
+            <div class="d-flex align-items-center text-white">
+                <i class="fas fa-bolt me-2"></i>
+                <span class="me-3">Racha actual: <strong>5 días</strong></span>
+                <div class="flex-grow-1">
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <span class="ms-3">75% meta diaria</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Main Content con AOS animations -->
+    <main class="container my-4 flex-grow-1" data-aos="fade-up" data-aos-duration="800">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer mejorado -->
+    <footer class="bg-dark text-light py-5 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-book-open me-2"></i>Comas y Puntos</h5>
+                    <p class="small text-muted">Plataforma interactiva para practicar el uso correcto de signos de puntuación en español.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-2">
+                    <h6>Enlaces</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-muted text-decoration-none">Acerca de</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Contacto</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3">
+                    <h6>Categorías</h6>
+                    <ul class="list-unstyled small">
+                        <li><span class="text-muted">Coma Separativa</span></li>
+                        <li><span class="text-muted">Coma Elíptica</span></li>
+                        <li><span class="text-muted">Coma Vocativa</span></li>
+                        <li><span class="text-muted">Punto y Coma</span></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3">
+                    <h6>Estadísticas</h6>
+                    {% if current_user.is_authenticated %}
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="fas fa-check-circle text-success me-2"></i>{{ current_user.scores.with_entities(db.func.sum(Score.correct)).scalar() or 0 }} correctas</li>
+                        <li><i class="fas fa-times-circle text-danger me-2"></i>{{ current_user.scores.with_entities(db.func.sum(Score.incorrect)).scalar() or 0 }} incorrectas</li>
+                        <li><i class="fas fa-layer-group text-info me-2"></i>{{ current_user.custom_examples.count() }} ejemplos</li>
+                    </ul>
+                    {% else %}
+                    <p class="small text-muted">Inicia sesión para ver tus estadísticas</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <hr class="my-4 bg-secondary">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-muted mb-0">&copy; 2024 Comas y Puntos. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small text-muted mb-0">
+                        <a href="#" class="text-muted text-decoration-none me-3">Privacidad</a>
+                        <a href="#" class="text-muted text-decoration-none me-3">Términos</a>
+                        <a href="#" class="text-muted text-decoration-none">Cookies</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="scrollTop" class="btn btn-primary rounded-circle position-fixed bottom-0 end-0 m-4" 
+            style="display: none; width: 50px; height: 50px; z-index: 1000;" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Inicializar AOS
+        AOS.init();
+        
+        // Función para cambiar tema
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-bs-theme', newTheme);
+            
+            // Cambiar icono
+            const icon = document.querySelector('#themeToggle i');
+            icon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            
+            // Guardar preferencia
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        // Cargar tema guardado
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        const themeIcon = document.querySelector('#themeToggle i');
+        if (themeIcon) {
+            themeIcon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        
+        // Scroll to top
+        window.onscroll = function() {
+            const scrollBtn = document.getElementById('scrollTop');
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                scrollBtn.style.display = 'block';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        };
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Tooltips automáticos
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Popovers
+        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        popoverTriggerList.map(function(popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+        
+        // Loading state para botones
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function() {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Cargando...';
+                }
+            });
+        });
+        
+        // Auto-dismiss alerts
+        setTimeout(function() {
+            document.querySelectorAll('.alert-dismissible').forEach(alert => {
+                bootstrap.Alert.getOrCreateInstance(alert).close();
+            });
+        }, 5000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

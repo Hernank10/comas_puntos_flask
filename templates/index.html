@@ -1,0 +1,628 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Comas y Puntos | Práctica de Gramática Española{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        margin-top: -1.5rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.1;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        display: block;
+    }
+    
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* Feature Cards */
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 2rem;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .feature-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+    
+    .feature-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    
+    .feature-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s;
+    }
+    
+    .feature-link:hover {
+        color: #764ba2;
+        transform: translateX(5px);
+    }
+    
+    /* Category Cards */
+    .category-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        color: white;
+        height: 100%;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+    }
+    
+    .category-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+    }
+    
+    .category-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .category-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .category-count {
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+    
+    /* Testimonial Cards */
+    .testimonial-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+    }
+    
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: -20px;
+        left: 20px;
+        font-size: 5rem;
+        color: #667eea;
+        opacity: 0.2;
+        font-family: serif;
+    }
+    
+    .testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        margin-right: 1rem;
+    }
+    
+    .testimonial-text {
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 20px;
+        margin: 3rem 0;
+        text-align: center;
+    }
+    
+    .cta-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .cta-button {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        background: #f8f9fa;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+        }
+    }
+    
+    /* Dark mode adjustments */
+    [data-bs-theme="dark"] .feature-card {
+        background: #2c3e50;
+    }
+    
+    [data-bs-theme="dark"] .feature-title {
+        color: #ecf0f1;
+    }
+    
+    [data-bs-theme="dark"] .feature-description {
+        color: #bdc3c7;
+    }
+    
+    [data-bs-theme="dark"] .testimonial-card {
+        background: #2c3e50;
+    }
+    
+    [data-bs-theme="dark"] .testimonial-text {
+        color: #bdc3c7;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" data-aos="fade-down">
+    <div class="container text-center">
+        <h1 class="hero-title animate__animated animate__fadeInDown">
+            <i class="fas fa-book-open me-3"></i>Comas y Puntos
+        </h1>
+        <p class="hero-subtitle animate__animated animate__fadeInUp">
+            Domina el arte de la puntuación en español con ejercicios interactivos y divertidos
+        </p>
+        
+        {% if not current_user.is_authenticated %}
+        <div class="d-flex justify-content-center gap-3 animate__animated animate__fadeInUp">
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5">
+                <i class="fas fa-user-plus me-2"></i>Comenzar Ahora
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+            </a>
+        </div>
+        {% else %}
+        <div class="d-flex justify-content-center gap-3 animate__animated animate__fadeInUp">
+            <a href="{{ url_for('practica') }}" class="btn btn-light btn-lg px-5">
+                <i class="fas fa-pencil-alt me-2"></i>Ir a Práctica
+            </a>
+            <a href="{{ url_for('teoria') }}" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-graduation-cap me-2"></i>Estudiar Teoría
+            </a>
+        </div>
+        {% endif %}
+        
+        <div class="hero-stats animate__animated animate__fadeInUp">
+            <div class="stat-item">
+                <span class="stat-number">100+</span>
+                <span class="stat-label">Ejercicios</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50</span>
+                <span class="stat-label">Flashcards</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Categorías</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Características principales -->
+<div class="container mb-5">
+    <h2 class="text-center mb-5" data-aos="fade-up">
+        <i class="fas fa-star text-warning me-2"></i>
+        ¿Qué puedes hacer?
+    </h2>
+    
+    <div class="row g-4">
+        <!-- Teoría -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="feature-title">Aprende la Teoría</h3>
+                <p class="feature-description">
+                    Estudia las reglas gramaticales con explicaciones claras y ejemplos prácticos de cada tipo de coma.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('teoria') }}" class="feature-link">
+                    Ver teoría <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Práctica -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <h3 class="feature-title">Practica Escritura</h3>
+                <p class="feature-description">
+                    Escribe oraciones con la puntuación correcta y recibe retroalimentación inmediata.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('practica') }}" class="feature-link">
+                    Practicar ahora <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Organizar -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sort"></i>
+                </div>
+                <h3 class="feature-title">Organiza Oraciones</h3>
+                <p class="feature-description">
+                    Arrastra y suelta las partes para formar oraciones correctamente puntuadas.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('organizar') }}" class="feature-link">
+                    Organizar <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Flashcards -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3 class="feature-title">Flashcards</h3>
+                <p class="feature-description">
+                    Estudia con tarjetas interactivas y sistema de repaso espaciado.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('flashcards') }}" class="feature-link">
+                    Estudiar <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Ejemplos personalizados -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h3 class="feature-title">Tus Ejemplos</h3>
+                <p class="feature-description">
+                    Crea y guarda tus propios ejemplos para practicar con contenido personalizado.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('ejemplos') }}" class="feature-link">
+                    Mis ejemplos <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Progreso -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3 class="feature-title">Sigue tu Progreso</h3>
+                <p class="feature-description">
+                    Visualiza estadísticas detalladas y recibe recomendaciones personalizadas.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('puntuacion') }}" class="feature-link">
+                    Ver progreso <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Categorías destacadas -->
+<div class="container mb-5">
+    <h2 class="text-center mb-5" data-aos="fade-up">
+        <i class="fas fa-tags text-primary me-2"></i>
+        Categorías Gramaticales
+    </h2>
+    
+    <div class="row g-4">
+        {% for key, cat in categorias.items() %}
+        <div class="col-md-2 col-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+            <div class="category-card" onclick="window.location.href='{% if current_user.is_authenticated %}{{ url_for('teoria') }}{% else %}{{ url_for('login') }}{% endif %}'">
+                <div class="category-icon">
+                    {% if key == 'separativa' %}
+                        <i class="fas fa-comma"></i>
+                    {% elif key == 'eliptica' %}
+                        <i class="fas fa-ellipsis-h"></i>
+                    {% elif key == 'vocativa' %}
+                        <i class="fas fa-at"></i>
+                    {% elif key == 'enlace' %}
+                        <i class="fas fa-link"></i>
+                    {% elif key == 'puntocoma' %}
+                        <i class="fas fa-semicolon"></i>
+                    {% endif %}
+                </div>
+                <div class="category-name">{{ cat.nombre }}</div>
+                <div class="category-count">{{ cat.descripcion }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Testimonios -->
+<div class="container mb-5">
+    <h2 class="text-center mb-5" data-aos="fade-up">
+        <i class="fas fa-comments text-success me-2"></i>
+        Lo que dicen nuestros usuarios
+    </h2>
+    
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Gracias a esta plataforma, mejoré notablemente mi uso de las comas en textos académicos. Los ejercicios son muy prácticos."
+                </p>
+                <div class="d-flex align-items-center">
+                    <div class="testimonial-avatar">A</div>
+                    <div>
+                        <strong>Ana García</strong>
+                        <br>
+                        <small class="text-muted">Estudiante de Periodismo</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Las flashcards son excelentes para repasar las reglas. El sistema de repaso espaciado me ayudó a memorizar todo."
+                </p>
+                <div class="d-flex align-items-center">
+                    <div class="testimonial-avatar">C</div>
+                    <div>
+                        <strong>Carlos Ruiz</strong>
+                        <br>
+                        <small class="text-muted">Profesor de Lengua</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "La función de arrastrar y soltar para organizar oraciones es muy intuitiva. Mis alumnos adoran practicar aquí."
+                </p>
+                <div class="d-flex align-items-center">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <strong>María López</strong>
+                        <br>
+                        <small class="text-muted">Tutora de Español</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+{% if not current_user.is_authenticated %}
+<div class="container mb-5" data-aos="zoom-in">
+    <div class="cta-section">
+        <h2 class="cta-title">¿Listo para empezar?</h2>
+        <p class="mb-4">Únete a cientos de estudiantes que ya mejoran su escritura diariamente</p>
+        <a href="{{ url_for('register') }}" class="cta-button">
+            <i class="fas fa-user-plus me-2"></i>Regístrate Gratis
+        </a>
+        <p class="mt-3 small opacity-75">Sin compromiso, cancela cuando quieras</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Estadísticas adicionales -->
+<div class="container mb-5">
+    <div class="row text-center">
+        <div class="col-md-3 col-6 mb-3" data-aos="fade-up">
+            <h3 class="text-primary">100+</h3>
+            <p class="text-muted">Ejercicios prácticos</p>
+        </div>
+        <div class="col-md-3 col-6 mb-3" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="text-success">50</h3>
+            <p class="text-muted">Flashcards de estudio</p>
+        </div>
+        <div class="col-md-3 col-6 mb-3" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="text-info">5</h3>
+            <p class="text-muted">Categorías gramaticales</p>
+        </div>
+        <div class="col-md-3 col-6 mb-3" data-aos="fade-up" data-aos-delay="300">
+            <h3 class="text-warning">24/7</h3>
+            <p class="text-muted">Disponible siempre</p>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter (opcional) -->
+<div class="container mb-5">
+    <div class="card bg-light border-0" data-aos="fade-up">
+        <div class="card-body p-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h4><i class="fas fa-envelope-open-text me-2 text-primary"></i>¿Quieres más consejos?</h4>
+                    <p class="text-muted mb-md-0">Recibe ejercicios y tips de gramática en tu correo</p>
+                </div>
+                <div class="col-md-6">
+                    <form class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Tu email">
+                        <button class="btn btn-primary">Suscribirme</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animaciones adicionales específicas para index
+document.addEventListener('DOMContentLoaded', function() {
+    // Contador animado para estadísticas
+    function animateCounter(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            element.textContent = Math.floor(progress * (end - start) + start) + '+';
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+    
+    // Animar números cuando sean visibles
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const numbers = entry.target.querySelectorAll('.stat-number');
+                numbers.forEach(num => {
+                    const value = parseInt(num.textContent);
+                    animateCounter(num, 0, value, 2000);
+                });
+            }
+        });
+    });
+    
+    document.querySelectorAll('.hero-stats').forEach(el => observer.observe(el));
+});
+</script>
+{% endblock %}

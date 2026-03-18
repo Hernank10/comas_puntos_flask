@@ -1,0 +1,1067 @@
+{% extends "base.html" %}
+
+{% block title %}Práctica de Escritura - Comas y Puntos{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .practice-hero {
+        background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .practice-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.2;
+    }
+    
+    .practice-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .practice-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    /* Contenedor principal de práctica */
+    .practice-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+    
+    [data-bs-theme="dark"] .practice-container {
+        background: #2c3e50;
+    }
+    
+    /* Header de ejercicio */
+    .exercise-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .category-badge-large {
+        background: rgba(255,255,255,0.2);
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        backdrop-filter: blur(5px);
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .exercise-stats {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .stat-circle {
+        text-align: center;
+        background: rgba(255,255,255,0.1);
+        padding: 10px 15px;
+        border-radius: 10px;
+        min-width: 80px;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        opacity: 0.9;
+    }
+    
+    /* Área del ejercicio */
+    .exercise-area {
+        padding: 40px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    [data-bs-theme="dark"] .exercise-area {
+        background: #34495e;
+    }
+    
+    .sentence-box {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border: 2px solid transparent;
+        transition: all 0.3s;
+    }
+    
+    [data-bs-theme="dark"] .sentence-box {
+        background: #2c3e50;
+        color: white;
+    }
+    
+    .sentence-box:focus-within {
+        border-color: #667eea;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+    }
+    
+    .sentence-text {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    [data-bs-theme="dark"] .sentence-text {
+        color: #ecf0f1;
+    }
+    
+    .punctuation-highlight {
+        background: #fff3cd;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: monospace;
+        font-size: 1.2rem;
+    }
+    
+    /* Input de respuesta */
+    .answer-input {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 15px;
+        font-size: 1.1rem;
+        resize: vertical;
+        transition: all 0.3s;
+    }
+    
+    .answer-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+    
+    /* Controles de ejercicio */
+    .exercise-controls {
+        padding: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: white;
+    }
+    
+    [data-bs-theme="dark"] .exercise-controls {
+        background: #2c3e50;
+    }
+    
+    .btn-practice {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .btn-practice:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .btn-check {
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        color: white;
+        border: none;
+    }
+    
+    .btn-new {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+    }
+    
+    .btn-hint {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+        color: white;
+        border: none;
+    }
+    
+    /* Resultados y feedback */
+    .result-area {
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
+    
+    [data-bs-theme="dark"] .result-area {
+        background: #34495e;
+    }
+    
+    .result-card {
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 10px;
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    .result-correct {
+        background: #d4edda;
+        border-left: 5px solid #28a745;
+    }
+    
+    .result-incorrect {
+        background: #f8d7da;
+        border-left: 5px solid #dc3545;
+    }
+    
+    [data-bs-theme="dark"] .result-correct {
+        background: #1e7e34;
+        color: white;
+    }
+    
+    [data-bs-theme="dark"] .result-incorrect {
+        background: #721c24;
+        color: white;
+    }
+    
+    .explanation-box {
+        background: #e2f3ff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+        border-left: 3px solid #17a2b8;
+    }
+    
+    [data-bs-theme="dark"] .explanation-box {
+        background: #0c5460;
+        color: white;
+    }
+    
+    /* Panel lateral */
+    .stats-panel {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 100px;
+    }
+    
+    [data-bs-theme="dark"] .stats-panel {
+        background: #2c3e50;
+    }
+    
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+    
+    .score-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .streak-fire {
+        color: #e67e22;
+        animation: flicker 1s infinite;
+    }
+    
+    @keyframes flicker {
+        0% { opacity: 1; }
+        50% { opacity: 0.8; transform: scale(1.1); }
+        100% { opacity: 1; }
+    }
+    
+    .category-progress {
+        margin: 20px 0;
+    }
+    
+    .progress-item {
+        margin-bottom: 15px;
+    }
+    
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+    }
+    
+    .progress-bar-custom {
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 4px;
+        transition: width 0.5s;
+    }
+    
+    /* Tips y ayuda */
+    .tips-container {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+    
+    [data-bs-theme="dark"] .tips-container {
+        background: #34495e;
+    }
+    
+    .tip-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .tip-item:last-child {
+        border-bottom: none;
+    }
+    
+    .tip-icon {
+        width: 25px;
+        color: #667eea;
+    }
+    
+    /* Animaciones */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .pulse-animation {
+        animation: pulse 0.5s ease-in-out;
+    }
+    
+    .correct-flash {
+        animation: correctFlash 0.5s;
+    }
+    
+    @keyframes correctFlash {
+        0% { background-color: #d4edda; }
+        100% { background-color: transparent; }
+    }
+    
+    /* Selector de categorías */
+    .category-selector {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    [data-bs-theme="dark"] .category-selector {
+        background: #34495e;
+    }
+    
+    .category-option {
+        padding: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 5px;
+    }
+    
+    .category-option:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+    
+    .category-option.selected {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .category-color {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        margin-right: 10px;
+        display: inline-block;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .practice-title {
+            font-size: 2rem;
+        }
+        
+        .exercise-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .exercise-stats {
+            width: 100%;
+            justify-content: space-around;
+        }
+        
+        .exercise-controls {
+            flex-direction: column;
+        }
+        
+        .stats-panel {
+            position: static;
+            margin-top: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="practice-hero text-center" data-aos="fade-down">
+    <div class="container">
+        <h1 class="practice-title">
+            <i class="fas fa-pencil-alt me-3"></i>Práctica de Escritura
+        </h1>
+        <p class="practice-subtitle">
+            Mejora tu escritura completando ejercicios interactivos con retroalimentación inmediata
+        </p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row">
+        <!-- Columna principal - Ejercicio -->
+        <div class="col-lg-8">
+            <div class="practice-container" data-aos="fade-right">
+                <!-- Header del ejercicio -->
+                <div class="exercise-header">
+                    <div class="category-badge-large" id="categoria-actual">
+                        <i class="fas fa-tag me-2"></i>
+                        <span>Cargando...</span>
+                    </div>
+                    
+                    <div class="exercise-stats">
+                        <div class="stat-circle">
+                            <div class="stat-value" id="ejercicio-numero">1</div>
+                            <div class="stat-label">de 20</div>
+                        </div>
+                        <div class="stat-circle">
+                            <div class="stat-value" id="tiempo">0:00</div>
+                            <div class="stat-label">tiempo</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Área del ejercicio -->
+                <div class="exercise-area">
+                    <div class="sentence-box">
+                        <div class="sentence-text" id="oracion-base">
+                            Cargando ejercicio...
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label for="respuesta-usuario" class="form-label fw-bold">
+                                <i class="fas fa-pen me-2"></i>Escribe la oración con la puntuación correcta:
+                            </label>
+                            <textarea class="form-control answer-input" id="respuesta-usuario" rows="3" 
+                                    placeholder="Ej: El equipo ganó, y los jugadores celebraron."
+                                    autocomplete="off"></textarea>
+                        </div>
+                        
+                        <!-- Indicadores de formato -->
+                        <div class="d-flex justify-content-end mt-2 small text-muted">
+                            <span class="me-3"><span class="punctuation-highlight">,</span> coma</span>
+                            <span><span class="punctuation-highlight">;</span> punto y coma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles del ejercicio -->
+                <div class="exercise-controls">
+                    <button class="btn-practice btn-check" id="btn-verificar">
+                        <i class="fas fa-check-circle"></i>
+                        Verificar Respuesta
+                        <span class="badge bg-light text-dark ms-2">Ctrl+Enter</span>
+                    </button>
+                    
+                    <button class="btn-practice btn-new" id="btn-nuevo">
+                        <i class="fas fa-redo-alt"></i>
+                        Nuevo Ejercicio
+                    </button>
+                    
+                    <button class="btn-practice btn-hint" id="btn-pista">
+                        <i class="fas fa-lightbulb"></i>
+                        Pista
+                    </button>
+                </div>
+                
+                <!-- Área de resultados -->
+                <div class="result-area" id="resultado-area" style="display: none;">
+                    <!-- Los resultados se insertan aquí dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Historial de ejercicios recientes -->
+            <div class="card mt-4" data-aos="fade-up">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Ejercicios recientes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Ejercicio</th>
+                                    <th>Categoría</th>
+                                    <th>Resultado</th>
+                                    <th>Tiempo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historial-tabla">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        Completa ejercicios para ver tu historial
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel lateral de estadísticas -->
+        <div class="col-lg-4">
+            <div class="stats-panel" data-aos="fade-left">
+                <!-- Círculo de puntuación -->
+                <div class="score-circle">
+                    <svg viewBox="0 0 36 36" class="w-100 h-100">
+                        <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                              fill="none" stroke="#e9ecef" stroke-width="3"/>
+                        <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                              fill="none" stroke="#667eea" stroke-width="3" 
+                              stroke-dasharray="75, 100" id="score-circle"/>
+                    </svg>
+                    <div class="score-text" id="porcentaje-global">0%</div>
+                </div>
+                
+                <!-- Estadísticas rápidas -->
+                <div class="row text-center mb-4">
+                    <div class="col-4">
+                        <h3 class="text-success mb-0" id="correctas">0</h3>
+                        <small>Correctas</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-danger mb-0" id="incorrectas">0</h3>
+                        <small>Incorrectas</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-warning mb-0" id="racha">
+                            <span class="streak-fire">🔥</span> 0
+                        </h3>
+                        <small>Racha</small>
+                    </div>
+                </div>
+                
+                <!-- Barra de progreso global -->
+                <div class="progress mb-4" style="height: 10px;">
+                    <div id="barra-progreso" class="progress-bar bg-success" role="progressbar" 
+                         style="width: 0%"></div>
+                </div>
+                
+                <!-- Selector de categorías -->
+                <div class="category-selector">
+                    <h6 class="mb-3">
+                        <i class="fas fa-filter me-2"></i>Categorías
+                    </h6>
+                    
+                    {% for key, cat in categorias.items() %}
+                    <div class="category-option {% if loop.first %}selected{% endif %}" 
+                         data-categoria="{{ key }}"
+                         onclick="seleccionarCategoria('{{ key }}')">
+                        <span class="category-color" style="background: {{ cat.color or '#667eea' }}"></span>
+                        <span>{{ cat.nombre }}</span>
+                        <span class="badge bg-secondary float-end" id="cat-{{ key }}-count">0</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Progreso por categoría -->
+                <h6 class="mb-3"><i class="fas fa-chart-line me-2"></i>Progreso por categoría</h6>
+                
+                {% for key, cat in categorias.items() %}
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>{{ cat.nombre }}</span>
+                        <span id="cat-{{ key }}-progress">0%</span>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" id="cat-{{ key }}-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <!-- Tips y ayuda -->
+                <div class="tips-container">
+                    <h6><i class="fas fa-lightbulb text-warning me-2"></i>Tips rápidos</h6>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-check-circle text-success"></i></span>
+                        <span>Usa coma antes de "y" si hay dos verbos</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-check-circle text-success"></i></span>
+                        <span>La coma vocativa siempre va con nombres</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon"><i class="fas fa-check-circle text-success"></i></span>
+                        <span>Punto y coma separa ideas relacionadas</span>
+                    </div>
+                </div>
+                
+                <!-- Atajos de teclado -->
+                <div class="mt-3 small text-muted">
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+Enter</span> Verificar</p>
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+N</span> Nuevo ejercicio</p>
+                    <p class="mb-1"><span class="badge bg-secondary">Ctrl+H</span> Mostrar pista</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de pista -->
+<div class="modal fade" id="hintModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-lightbulb text-warning me-2"></i>Pista
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="hint-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de celebración -->
+<div class="modal fade" id="celebrationModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content text-center">
+            <div class="modal-body p-4">
+                <i class="fas fa-trophy fa-4x text-warning mb-3"></i>
+                <h4 id="celebration-title">¡Correcto!</h4>
+                <p id="celebration-message">Bien hecho</p>
+                <div class="mt-3" id="confetti-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+<script>
+// Datos de categorías
+const categorias = {{ categorias|tojson }};
+
+// Variables globales
+let ejercicioActual = null;
+let categoriaActual = 'separativa';
+let tiempoInicio = null;
+let temporizadorInterval = null;
+let racha = 0;
+let historial = [];
+
+// Colores por categoría
+const coloresCategoria = {
+    'separativa': '#667eea',
+    'eliptica': '#2ecc71',
+    'vocativa': '#f39c12',
+    'enlace': '#9b59b6',
+    'puntocoma': '#e74c3c'
+};
+
+// Inicialización
+document.addEventListener('DOMContentLoaded', function() {
+    cargarEjercicio();
+    iniciarTemporizador();
+    configurarEventos();
+    cargarPuntuacion();
+});
+
+// Configurar eventos
+function configurarEventos() {
+    document.getElementById('btn-verificar').addEventListener('click', verificarRespuesta);
+    document.getElementById('btn-nuevo').addEventListener('click', cargarEjercicio);
+    document.getElementById('btn-pista').addEventListener('click', mostrarPista);
+    
+    // Atajos de teclado
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            verificarRespuesta();
+        }
+        if (e.ctrlKey && e.key === 'n') {
+            e.preventDefault();
+            cargarEjercicio();
+        }
+        if (e.ctrlKey && e.key === 'h') {
+            e.preventDefault();
+            mostrarPista();
+        }
+    });
+    
+    // Auto-guardar respuesta
+    document.getElementById('respuesta-usuario').addEventListener('input', function() {
+        localStorage.setItem('respuesta_temp', this.value);
+    });
+}
+
+// Temporizador
+function iniciarTemporizador() {
+    tiempoInicio = Date.now();
+    if (temporizadorInterval) clearInterval(temporizadorInterval);
+    
+    temporizadorInterval = setInterval(() => {
+        const tiempo = Math.floor((Date.now() - tiempoInicio) / 1000);
+        const minutos = Math.floor(tiempo / 60);
+        const segundos = tiempo % 60;
+        document.getElementById('tiempo').textContent = 
+            `${minutos}:${segundos.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+// Cargar ejercicio
+async function cargarEjercicio() {
+    mostrarLoading();
+    
+    try {
+        const response = await fetch(`/api/ejercicio/${categoriaActual}`);
+        const data = await response.json();
+        
+        if (response.ok) {
+            ejercicioActual = data;
+            actualizarUI(data);
+            ocultarLoading();
+            
+            // Restaurar respuesta temporal si existe
+            const tempRespuesta = localStorage.getItem('respuesta_temp');
+            if (tempRespuesta) {
+                document.getElementById('respuesta-usuario').value = tempRespuesta;
+            }
+        }
+    } catch (error) {
+        mostrarError('Error al cargar el ejercicio');
+    }
+}
+
+// Actualizar UI
+function actualizarUI(data) {
+    document.getElementById('oracion-base').textContent = data.base;
+    document.getElementById('categoria-actual').querySelector('span').textContent = 
+        categorias[data.categoria].nombre;
+    
+    // Actualizar color del header
+    document.querySelector('.exercise-header').style.background = 
+        `linear-gradient(135deg, ${coloresCategoria[data.categoria]} 0%, #764ba2 100%)`;
+    
+    document.getElementById('respuesta-usuario').value = '';
+    document.getElementById('resultado-area').style.display = 'none';
+    
+    // Actualizar contador de ejercicio
+    const ejerciciosCategoria = ejerciciosPorCategoria[data.categoria] || 20;
+    const random = Math.floor(Math.random() * ejerciciosCategoria) + 1;
+    document.getElementById('ejercicio-numero').textContent = random;
+}
+
+// Verificar respuesta
+async function verificarRespuesta() {
+    const respuesta = document.getElementById('respuesta-usuario').value.trim();
+    
+    if (!respuesta) {
+        mostrarAdvertencia('Por favor, escribe tu respuesta');
+        return;
+    }
+    
+    const tiempo = Math.floor((Date.now() - tiempoInicio) / 1000);
+    
+    try {
+        const response = await fetch('/api/verificar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                respuesta: respuesta,
+                correcta: ejercicioActual.correcta,
+                categoria: ejercicioActual.categoria,
+                tiempo: tiempo
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.correcto) {
+            racha++;
+            mostrarResultado('correcto', data.mensaje, ejercicioActual.explicacion);
+            celebrarExito();
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        } else {
+            racha = 0;
+            mostrarResultado('incorrecto', data.mensaje, ejercicioActual.explicacion);
+        }
+        
+        actualizarPuntuacion(data.score);
+        agregarHistorial(ejercicioActual, data.correcto, tiempo);
+        localStorage.removeItem('respuesta_temp');
+        
+        // Actualizar racha
+        document.getElementById('racha').innerHTML = `<span class="streak-fire">🔥</span> ${racha}`;
+        
+    } catch (error) {
+        mostrarError('Error al verificar la respuesta');
+    }
+}
+
+// Mostrar resultado
+function mostrarResultado(tipo, mensaje, explicacion) {
+    const resultadoArea = document.getElementById('resultado-area');
+    resultadoArea.style.display = 'block';
+    
+    const icono = tipo === 'correcto' ? '✅' : '❌';
+    const clase = tipo === 'correcto' ? 'result-correct' : 'result-incorrect';
+    
+    resultadoArea.innerHTML = `
+        <div class="result-card ${clase}">
+            <div class="d-flex align-items-center">
+                <span class="fs-1 me-3">${icono}</span>
+                <div>
+                    <h5 class="mb-2">${tipo === 'correcto' ? '¡Correcto!' : 'Incorrecto'}</h5>
+                    <p class="mb-0">${mensaje}</p>
+                </div>
+            </div>
+            <div class="explanation-box mt-3">
+                <i class="fas fa-lightbulb me-2 text-warning"></i>
+                ${explicacion}
+            </div>
+        </div>
+    `;
+    
+    // Scroll al resultado
+    resultadoArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Actualizar puntuación
+function actualizarPuntuacion(score) {
+    document.getElementById('correctas').textContent = score.correctas;
+    document.getElementById('incorrectas').textContent = score.incorrectas;
+    
+    const total = score.correctas + score.incorrectas;
+    const porcentaje = total > 0 ? Math.round((score.correctas / total) * 100) : 0;
+    
+    document.getElementById('porcentaje-global').textContent = porcentaje + '%';
+    document.getElementById('barra-progreso').style.width = porcentaje + '%';
+    
+    // Actualizar círculo SVG
+    const circle = document.getElementById('score-circle');
+    circle.setAttribute('stroke-dasharray', `${porcentaje}, 100`);
+    
+    // Actualizar progreso por categoría
+    actualizarProgresoCategoria(score.categoria, score.correctas, score.incorrectas);
+}
+
+// Actualizar progreso por categoría
+function actualizarProgresoCategoria(categoria, correctas, incorrectas) {
+    const total = correctas + incorrectas;
+    const porcentaje = total > 0 ? Math.round((correctas / total) * 100) : 0;
+    
+    document.getElementById(`cat-${categoria}-progress`).textContent = porcentaje + '%';
+    document.getElementById(`cat-${categoria}-bar`).style.width = porcentaje + '%';
+    document.getElementById(`cat-${categoria}-count`).textContent = total;
+}
+
+// Agregar al historial
+function agregarHistorial(ejercicio, correcto, tiempo) {
+    historial.unshift({
+        ejercicio: ejercicio.base,
+        categoria: categorias[ejercicio.categoria].nombre,
+        resultado: correcto ? '✅' : '❌',
+        tiempo: tiempo
+    });
+    
+    if (historial.length > 5) historial.pop();
+    actualizarHistorial();
+}
+
+// Actualizar tabla de historial
+function actualizarHistorial() {
+    const tbody = document.getElementById('historial-tabla');
+    
+    if (historial.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    Completa ejercicios para ver tu historial
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    let html = '';
+    historial.forEach(item => {
+        const minutos = Math.floor(item.tiempo / 60);
+        const segundos = item.tiempo % 60;
+        html += `
+            <tr>
+                <td>${item.ejercicio.substring(0, 30)}...</td>
+                <td>${item.categoria}</td>
+                <td>${item.resultado}</td>
+                <td>${minutos}:${segundos.toString().padStart(2, '0')}</td>
+            </tr>
+        `;
+    });
+    
+    tbody.innerHTML = html;
+}
+
+// Mostrar pista
+function mostrarPista() {
+    if (!ejercicioActual) return;
+    
+    const modal = new bootstrap.Modal(document.getElementById('hintModal'));
+    document.getElementById('hint-content').innerHTML = `
+        <p class="mb-3">Observa la estructura de la oración:</p>
+        <div class="alert alert-info">
+            <i class="fas fa-quote-left me-2"></i>
+            ${ejercicioActual.base}
+        </div>
+        <p class="mt-3 small text-muted">
+            <i class="fas fa-lightbulb me-2"></i>
+            ${ejercicioActual.explicacion}
+        </p>
+    `;
+    modal.show();
+}
+
+// Celebrar éxito
+function celebrarExito() {
+    if (racha % 5 === 0 && racha > 0) {
+        const modal = new bootstrap.Modal(document.getElementById('celebrationModal'));
+        document.getElementById('celebration-title').textContent = `¡Racha de ${racha}!`;
+        document.getElementById('celebration-message').textContent = 
+            'Sigue así, vas por buen camino';
+        modal.show();
+        setTimeout(() => modal.hide(), 2000);
+    }
+}
+
+// Seleccionar categoría
+function seleccionarCategoria(categoria) {
+    categoriaActual = categoria;
+    
+    document.querySelectorAll('.category-option').forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    event.currentTarget.classList.add('selected');
+    
+    cargarEjercicio();
+}
+
+// Utilidades
+function mostrarLoading() {
+    document.getElementById('oracion-base').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    `;
+}
+
+function ocultarLoading() {
+    // Ya se actualiza en cargarEjercicio
+}
+
+function mostrarAdvertencia(mensaje) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Atención',
+        text: mensaje,
+        timer: 2000,
+        showConfirmButton: false
+    });
+}
+
+function mostrarError(mensaje) {
+    Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: mensaje,
+        confirmButtonColor: '#667eea'
+    });
+}
+
+// Cargar puntuación inicial
+function cargarPuntuacion() {
+    fetch('/api/puntuacion')
+        .then(response => response.json())
+        .then(data => {
+            actualizarPuntuacion(data);
+        });
+}
+</script>
+{% endblock %}

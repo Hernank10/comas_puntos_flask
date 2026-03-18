@@ -1,0 +1,612 @@
+{
+  "separativa": [
+    {
+      "id": 1,
+      "sentence": "El equipo ganó el campeonato, y los jugadores recibieron medallas.",
+      "base": "El equipo ganó el campeonato y los jugadores recibieron medallas",
+      "explicacion": "Coma separativa antes de 'y' para unir dos oraciones independientes con verbos diferentes"
+    },
+    {
+      "id": 2,
+      "sentence": "Estudié toda la noche, y al día siguiente aprobé el examen.",
+      "base": "Estudié toda la noche y al día siguiente aprobé el examen",
+      "explicacion": "Dos acciones completas con sujetos diferentes requieren coma separativa"
+    },
+    {
+      "id": 3,
+      "sentence": "La conferencia terminó a las seis, y los asistentes se dirigieron a la recepción.",
+      "base": "La conferencia terminó a las seis y los asistentes se dirigieron a la recepción",
+      "explicacion": "La coma separativa indica pausa entre dos oraciones completas relacionadas"
+    },
+    {
+      "id": 4,
+      "sentence": "María estudia medicina, y su hermano, derecho.",
+      "base": "María estudia medicina y su hermano derecho",
+      "explicacion": "Coma separativa con elipsis del verbo 'estudia' en la segunda parte"
+    },
+    {
+      "id": 5,
+      "sentence": "Los niños juegan en el parque, y los adultos, en el café.",
+      "base": "Los niños juegan en el parque y los adultos en el café",
+      "explicacion": "La coma reemplaza el verbo 'juegan' en la segunda parte (elipsis)"
+    },
+    {
+      "id": 6,
+      "sentence": "El sol brilla durante el día, y la luna, durante la noche.",
+      "base": "El sol brilla durante el día y la luna durante la noche",
+      "explicacion": "Estructura paralela con verbo 'brilla' omitido en la segunda parte"
+    },
+    {
+      "id": 7,
+      "sentence": "Pedro lee novelas de ciencia ficción, y Ana, de misterio.",
+      "base": "Pedro lee novelas de ciencia ficción y Ana de misterio",
+      "explicacion": "El verbo 'lee' se omite en la segunda parte, reemplazado por coma"
+    },
+    {
+      "id": 8,
+      "sentence": "En primavera florecen los cerezos, y en otoño, los árboles se tiñen de rojo.",
+      "base": "En primavera florecen los cerezos y en otoño los árboles se tiñen de rojo",
+      "explicacion": "Dos oraciones completas con sujetos y tiempos verbales diferentes"
+    },
+    {
+      "id": 9,
+      "sentence": "El concierto comenzó a las ocho, y la banda tocó hasta la medianoche.",
+      "base": "El concierto comenzó a las ocho y la banda tocó hasta la medianoche",
+      "explicacion": "Acciones consecutivas en dos oraciones independientes"
+    },
+    {
+      "id": 10,
+      "sentence": "Los invitados llegaron temprano, y la fiesta, comenzó con retraso.",
+      "base": "Los invitados llegaron temprano y la fiesta comenzó con retraso",
+      "explicacion": "Contraste entre dos situaciones marcado por la coma separativa"
+    },
+    {
+      "id": 11,
+      "sentence": "El profesor explicó la lección, y los alumnos tomaron apuntes.",
+      "base": "El profesor explicó la lección y los alumnos tomaron apuntes",
+      "explicacion": "Acción del profesor y reacción de los alumnos en oraciones separadas"
+    },
+    {
+      "id": 12,
+      "sentence": "Llueve en la montaña, y en la ciudad, hace sol.",
+      "base": "Llueve en la montaña y en la ciudad hace sol",
+      "explicacion": "Contraste climático con verbo 'hace' omitido en la segunda parte"
+    },
+    {
+      "id": 13,
+      "sentence": "El perro ladra fuerte, y el gato, se esconde.",
+      "base": "El perro ladra fuerte y el gato se esconde",
+      "explicacion": "Reacción del gato ante el ladrido del perro"
+    },
+    {
+      "id": 14,
+      "sentence": "Los estudiantes leen el libro, y la profesora, explica el tema.",
+      "base": "Los estudiantes leen el libro y la profesora explica el tema",
+      "explicacion": "Actividades simultáneas en el aula"
+    },
+    {
+      "id": 15,
+      "sentence": "El mercado abre a las nueve, y las tiendas, cierran a las ocho.",
+      "base": "El mercado abre a las nueve y las tiendas cierran a las ocho",
+      "explicacion": "Horarios diferentes del mercado y las tiendas"
+    },
+    {
+      "id": 16,
+      "sentence": "Juan cocina la cena, y María, prepara la mesa.",
+      "base": "Juan cocina la cena y María prepara la mesa",
+      "explicacion": "Distribución de tareas en el hogar"
+    },
+    {
+      "id": 17,
+      "sentence": "El avión despegó a las diez, y el tren, salió a las once.",
+      "base": "El avión despegó a las diez y el tren salió a las once",
+      "explicacion": "Horarios de diferentes medios de transporte"
+    },
+    {
+      "id": 18,
+      "sentence": "Los pájaros cantan al amanecer, y las cigarras, al atardecer.",
+      "base": "Los pájaros cantan al amanecer y las cigarras al atardecer",
+      "explicacion": "Sonidos de la naturaleza en diferentes momentos del día"
+    },
+    {
+      "id": 19,
+      "sentence": "El pintor crea obras maestras, y el escultor, talla figuras únicas.",
+      "base": "El pintor crea obras maestras y el escultor talla figuras únicas",
+      "explicacion": "Diferentes expresiones artísticas"
+    },
+    {
+      "id": 20,
+      "sentence": "El panadero hornea el pan, y el pastelero, prepara los dulces.",
+      "base": "El panadero hornea el pan y el pastelero prepara los dulces",
+      "explicacion": "Especialidades diferentes en una panadería"
+    }
+  ],
+  "eliptica": [
+    {
+      "id": 21,
+      "sentence": "Einstein, genio del siglo XX; Marie Curie, pionera de la radioactividad.",
+      "base": "Einstein genio del siglo XX Marie Curie pionera de la radioactividad",
+      "explicacion": "La coma elíptica reemplaza 'fue' en ambas definiciones"
+    },
+    {
+      "id": 22,
+      "sentence": "En enero, frío intenso; en julio, calor abrasador.",
+      "base": "En enero frío intenso en julio calor abrasador",
+      "explicacion": "La coma reemplaza 'hace' en ambas expresiones climáticas"
+    },
+    {
+      "id": 23,
+      "sentence": "Los estudiantes de medicina, en el aula magna; los de derecho, en la biblioteca.",
+      "base": "Los estudiantes de medicina en el aula magna los de derecho en la biblioteca",
+      "explicacion": "Verbo 'están' omitido en ambas partes"
+    },
+    {
+      "id": 24,
+      "sentence": "París, ciudad de la luz; Roma, ciudad eterna.",
+      "base": "París ciudad de la luz Roma ciudad eterna",
+      "explicacion": "Estructura de definición con verbo 'es' omitido"
+    },
+    {
+      "id": 25,
+      "sentence": "El café, bebida estimulante; el té, relajante.",
+      "base": "El café bebida estimulante el té relajante",
+      "explicacion": "Coma elíptica para características contrastantes de bebidas"
+    },
+    {
+      "id": 26,
+      "sentence": "La paciencia, virtud esencial; la perseverancia, camino al éxito.",
+      "base": "La paciencia virtud esencial la perseverancia camino al éxito",
+      "explicacion": "Definiciones con verbo 'es' omitido en cada una"
+    },
+    {
+      "id": 27,
+      "sentence": "Los lunes, gimnasio; los miércoles, piscina; los viernes, descanso.",
+      "base": "Los lunes gimnasio los miércoles piscina los viernes descanso",
+      "explicacion": "Rutina semanal con verbos 'voy al' omitidos"
+    },
+    {
+      "id": 28,
+      "sentence": "La economía, en crisis; el empleo, en recuperación.",
+      "base": "La economía en crisis el empleo en recuperación",
+      "explicacion": "Situaciones contrastantes con verbo 'está' omitido"
+    },
+    {
+      "id": 29,
+      "sentence": "El amor, ciego; la amistad, vidente.",
+      "base": "El amor ciego la amistad vidente",
+      "explicacion": "Proverbio con estructura elíptica y contraste de ideas"
+    },
+    {
+      "id": 30,
+      "sentence": "La música, arte universal; la pintura, expresión personal.",
+      "base": "La música arte universal la pintura expresión personal",
+      "explicacion": "Definiciones artísticas con verbo 'es' omitido"
+    },
+    {
+      "id": 31,
+      "sentence": "El presidente, en su despacho; los ministros, en reunión.",
+      "base": "El presidente en su despacho los ministros en reunión",
+      "explicacion": "Ubicaciones diferentes con verbo 'está/están' omitido"
+    },
+    {
+      "id": 32,
+      "sentence": "Madrid, capital de España; Barcelona, capital de Cataluña.",
+      "base": "Madrid capital de España Barcelona capital de Cataluña",
+      "explicacion": "Definiciones geográficas con verbo 'es' omitido"
+    },
+    {
+      "id": 33,
+      "sentence": "El oro, metal precioso; la plata, también.",
+      "base": "El oro metal precioso la plata también",
+      "explicacion": "Clasificación de metales con elipsis del predicado"
+    },
+    {
+      "id": 34,
+      "sentence": "El día, para trabajar; la noche, para descansar.",
+      "base": "El día para trabajar la noche para descansar",
+      "explicacion": "Propósitos del día y la noche con verbo 'es' omitido"
+    },
+    {
+      "id": 35,
+      "sentence": "La infancia, época de juegos; la juventud, de estudios; la madurez, de trabajo.",
+      "base": "La infancia época de juegos la juventud de estudios la madurez de trabajo",
+      "explicacion": "Etapas de la vida con elipsis del verbo 'es'"
+    },
+    {
+      "id": 36,
+      "sentence": "El norte, frío y montañoso; el sur, cálido y costero.",
+      "base": "El norte frío y montañoso el sur cálido y costero",
+      "explicacion": "Características geográficas con verbo 'es' omitido"
+    },
+    {
+      "id": 37,
+      "sentence": "La física, ciencia exacta; la química, experimental.",
+      "base": "La física ciencia exacta la química experimental",
+      "explicacion": "Clasificación de ciencias con verbo 'es' omitido"
+    },
+    {
+      "id": 38,
+      "sentence": "El pasado, recuerdo; el presente, acción; el futuro, esperanza.",
+      "base": "El pasado recuerdo el presente acción el futuro esperanza",
+      "explicacion": "Definiciones temporales con elipsis del verbo"
+    },
+    {
+      "id": 39,
+      "sentence": "La salud, lo más importante; la enfermedad, lección de vida.",
+      "base": "La salud lo más importante la enfermedad lección de vida",
+      "explicacion": "Reflexiones sobre la salud con verbo 'es' omitido"
+    },
+    {
+      "id": 40,
+      "sentence": "El éxito, meta deseada; el fracaso, oportunidad de aprendizaje.",
+      "base": "El éxito meta deseada el fracaso oportunidad de aprendizaje",
+      "explicacion": "Conceptos opuestos con estructura elíptica"
+    }
+  ],
+  "vocativa": [
+    {
+      "id": 41,
+      "sentence": "Carlos, ¿podrías ayudarme con este informe?",
+      "base": "Carlos ¿podrías ayudarme con este informe",
+      "explicacion": "La coma vocativa aísla el nombre de la persona a quien nos dirigimos"
+    },
+    {
+      "id": 42,
+      "sentence": "Señores delegados, la sesión ha comenzado.",
+      "base": "Señores delegados la sesión ha comenzado",
+      "explicacion": "El vocativo 'Señores delegados' se separa con coma del mensaje"
+    },
+    {
+      "id": 43,
+      "sentence": "Queridos estudiantes, les doy la bienvenida al nuevo curso.",
+      "base": "Queridos estudiantes les doy la bienvenida al nuevo curso",
+      "explicacion": "Saludo inicial requiere coma vocativa para dirigirse a los alumnos"
+    },
+    {
+      "id": 44,
+      "sentence": "Doctora Martínez, el paciente la está esperando.",
+      "base": "Doctora Martínez el paciente la está esperando",
+      "explicacion": "Llamado directo a la doctora con coma vocativa"
+    },
+    {
+      "id": 45,
+      "sentence": "Amigos, les presento al nuevo miembro del equipo.",
+      "base": "Amigos les presento al nuevo miembro del equipo",
+      "explicacion": "El vocativo 'Amigos' introduce la presentación"
+    },
+    {
+      "id": 46,
+      "sentence": "Tenga en cuenta, señor presidente, que la decisión es unánime.",
+      "base": "Tenga en cuenta señor presidente que la decisión es unánime",
+      "explicacion": "Vocativo intercalado entre comas en medio de la oración"
+    },
+    {
+      "id": 47,
+      "sentence": "¿Podrías, por favor, cerrar la ventana, Juan?",
+      "base": "¿Podrías por favor cerrar la ventana Juan",
+      "explicacion": "Múltiples vocativos ('por favor', 'Juan') requieren comas"
+    },
+    {
+      "id": 48,
+      "sentence": "Oiga, joven, ¿me podría indicar la hora?",
+      "base": "Oiga joven me podría indicar la hora",
+      "explicacion": "Dos vocativos en la misma oración: 'Oiga' y 'joven'"
+    },
+    {
+      "id": 49,
+      "sentence": "Señoras y señores, damos comienzo al espectáculo.",
+      "base": "Señoras y señores damos comienzo al espectáculo",
+      "explicacion": "Vocativo plural al inicio de la oración"
+    },
+    {
+      "id": 50,
+      "sentence": "Abuelita, cuéntame otra vez esa historia.",
+      "base": "Abuelita cuéntame otra vez esa historia",
+      "explicacion": "Llamado afectuoso con coma vocativa"
+    },
+    {
+      "id": 51,
+      "sentence": "Señor González, su cita es a las tres de la tarde.",
+      "base": "Señor González su cita es a las tres de la tarde",
+      "explicacion": "Vocativo formal para dirigirse a un paciente o cliente"
+    },
+    {
+      "id": 52,
+      "sentence": "Buenos días, profesor, ¿cómo está usted?",
+      "base": "Buenos días profesor cómo está usted",
+      "explicacion": "Saludo con vocativo intercalado"
+    },
+    {
+      "id": 53,
+      "sentence": "Chicos, recuerden que mañana hay examen.",
+      "base": "Chicos recuerden que mañana hay examen",
+      "explicacion": "Vocativo informal para dirigirse a un grupo"
+    },
+    {
+      "id": 54,
+      "sentence": "Mamá, ¿qué hay para cenar?",
+      "base": "Mamá qué hay para cenar",
+      "explicacion": "Vocativo familiar en pregunta cotidiana"
+    },
+    {
+      "id": 55,
+      "sentence": "Estimado cliente, le informamos que su pedido está listo.",
+      "base": "Estimado cliente le informamos que su pedido está listo",
+      "explicacion": "Vocativo formal en comunicación comercial"
+    },
+    {
+      "id": 56,
+      "sentence": "Por favor, señorita, ¿me acerca el menú?",
+      "base": "Por favor señorita me acerca el menú",
+      "explicacion": "Vocativo en restaurante con 'por favor' intercalado"
+    },
+    {
+      "id": 57,
+      "sentence": "Atención, pasajeros, el tren con destino a Madrid va a salir.",
+      "base": "Atención pasajeros el tren con destino a Madrid va a salir",
+      "explicacion": "Vocativo en anuncio público"
+    },
+    {
+      "id": 58,
+      "sentence": "Señor juez, tengo algo que declarar.",
+      "base": "Señor juez tengo algo que declarar",
+      "explicacion": "Vocativo en contexto judicial"
+    },
+    {
+      "id": 59,
+      "sentence": "Mi amor, ¿quieres casarte conmigo?",
+      "base": "Mi amor quieres casarte conmigo",
+      "explicacion": "Vocativo afectuoso en propuesta romántica"
+    },
+    {
+      "id": 60,
+      "sentence": "Compañeros, ha llegado el momento de luchar por nuestros derechos.",
+      "base": "Compañeros ha llegado el momento de luchar por nuestros derechos",
+      "explicacion": "Vocativo en discurso motivacional"
+    }
+  ],
+  "enlace": [
+    {
+      "id": 61,
+      "sentence": "Sin embargo, no todos estuvieron de acuerdo con la decisión.",
+      "base": "Sin embargo no todos estuvieron de acuerdo con la decisión",
+      "explicacion": "El conector 'sin embargo' se separa con coma al inicio de la oración"
+    },
+    {
+      "id": 62,
+      "sentence": "Por lo tanto, es necesario revisar las políticas actuales.",
+      "base": "Por lo tanto es necesario revisar las políticas actuales",
+      "explicacion": "Coma después de conector conclusivo 'por lo tanto'"
+    },
+    {
+      "id": 63,
+      "sentence": "Asimismo, el estudio incluyó datos de otros países.",
+      "base": "Asimismo el estudio incluyó datos de otros países",
+      "explicacion": "Conector de adición 'asimismo' con coma posterior"
+    },
+    {
+      "id": 64,
+      "sentence": "No obstante, los resultados preliminares son alentadores.",
+      "base": "No obstante los resultados preliminares son alentadores",
+      "explicacion": "Coma después de conector concesivo 'no obstante'"
+    },
+    {
+      "id": 65,
+      "sentence": "En consecuencia, se canceló el evento por seguridad.",
+      "base": "En consecuencia se canceló el evento por seguridad",
+      "explicacion": "Conector de consecuencia 'en consecuencia' seguido de coma"
+    },
+    {
+      "id": 66,
+      "sentence": "Además, el informe destaca avances en educación.",
+      "base": "Además el informe destaca avances en educación",
+      "explicacion": "Coma después de adverbio de adición 'además'"
+    },
+    {
+      "id": 67,
+      "sentence": "Por otro lado, algunos expertos critican la metodología.",
+      "base": "Por otro lado algunos expertos critican la metodología",
+      "explicacion": "Conector de contraste 'por otro lado' con coma"
+    },
+    {
+      "id": 68,
+      "sentence": "En primer lugar, debemos definir los objetivos.",
+      "base": "En primer lugar debemos definir los objetivos",
+      "explicacion": "Marcador de orden 'en primer lugar' con coma posterior"
+    },
+    {
+      "id": 69,
+      "sentence": "Finalmente, el proyecto fue aprobado por unanimidad.",
+      "base": "Finalmente el proyecto fue aprobado por unanimidad",
+      "explicacion": "Adverbio de cierre 'finalmente' seguido de coma"
+    },
+    {
+      "id": 70,
+      "sentence": "Es decir, la solución no es tan sencilla como parece.",
+      "base": "Es decir la solución no es tan sencilla como parece",
+      "explicacion": "Conector explicativo 'es decir' con coma"
+    },
+    {
+      "id": 71,
+      "sentence": "Por ejemplo, Noruega es líder en energías limpias.",
+      "base": "Por ejemplo Noruega es líder en energías limpias",
+      "explicacion": "Conector de ejemplificación 'por ejemplo' con coma"
+    },
+    {
+      "id": 72,
+      "sentence": "En conclusión, el debate sigue abierto.",
+      "base": "En conclusión el debate sigue abierto",
+      "explicacion": "Conector de conclusión 'en conclusión' con coma"
+    },
+    {
+      "id": 73,
+      "sentence": "De hecho, las estadísticas respaldan esta teoría.",
+      "base": "De hecho las estadísticas respaldan esta teoría",
+      "explicacion": "Conector de confirmación 'de hecho' con coma"
+    },
+    {
+      "id": 74,
+      "sentence": "En cambio, otros países han optado por medidas radicales.",
+      "base": "En cambio otros países han optado por medidas radicales",
+      "explicacion": "Conector de contraste 'en cambio' con coma"
+    },
+    {
+      "id": 75,
+      "sentence": "Por ende, es necesario actuar con urgencia.",
+      "base": "Por ende es necesario actuar con urgencia",
+      "explicacion": "Conector de conclusión 'por ende' con coma"
+    },
+    {
+      "id": 76,
+      "sentence": "Así pues, comenzaremos la reunión.",
+      "base": "Así pues comenzaremos la reunión",
+      "explicacion": "Conector de consecuencia 'así pues' con coma"
+    },
+    {
+      "id": 77,
+      "sentence": "En efecto, los resultados fueron positivos.",
+      "base": "En efecto los resultados fueron positivos",
+      "explicacion": "Conector de confirmación 'en efecto' con coma"
+    },
+    {
+      "id": 78,
+      "sentence": "Por consiguiente, se modificó el plan original.",
+      "base": "Por consiguiente se modificó el plan original",
+      "explicacion": "Conector de consecuencia 'por consiguiente' con coma"
+    },
+    {
+      "id": 79,
+      "sentence": "Ahora bien, hay que considerar otros factores.",
+      "base": "Ahora bien hay que considerar otros factores",
+      "explicacion": "Conector de transición 'ahora bien' con coma"
+    },
+    {
+      "id": 80,
+      "sentence": "Dicho esto, pasemos al siguiente punto.",
+      "base": "Dicho esto pasemos al siguiente punto",
+      "explicacion": "Marcador discursivo 'dicho esto' con coma"
+    }
+  ],
+  "puntocoma": [
+    {
+      "id": 81,
+      "sentence": "Los países participantes fueron: Italia, por Europa; Brasil, por América; Sudáfrica, por África.",
+      "base": "Los países participantes fueron Italia por Europa Brasil por América Sudáfrica por África",
+      "explicacion": "Punto y coma separa elementos complejos en enumeración con comas internas"
+    },
+    {
+      "id": 82,
+      "sentence": "Era tarde; decidimos posponer la reunión.",
+      "base": "Era tarde decidimos posponer la reunión",
+      "explicacion": "Dos oraciones relacionadas separadas por punto y coma sin conjunción"
+    },
+    {
+      "id": 83,
+      "sentence": "Algunos prefieren el té; otros, el café.",
+      "base": "Algunos prefieren el té otros el café",
+      "explicacion": "Contraste entre dos grupos con punto y coma y elipsis en el segundo"
+    },
+    {
+      "id": 84,
+      "sentence": "El arte desafía; la ciencia explica.",
+      "base": "El arte desafía la ciencia explica",
+      "explicacion": "Oraciones paralelas con punto y coma que contrasta disciplinas"
+    },
+    {
+      "id": 85,
+      "sentence": "En la reunión estaban: Juan, el gerente; María, la contadora; y Luis, el abogado.",
+      "base": "En la reunión estaban Juan el gerente María la contadora y Luis el abogado",
+      "explicacion": "Punto y coma para separar elementos que ya contienen comas internas"
+    },
+    {
+      "id": 86,
+      "sentence": "No tengo miedo; tengo determinación.",
+      "base": "No tengo miedo tengo determinación",
+      "explicacion": "Dos afirmaciones contrastantes con punto y coma"
+    },
+    {
+      "id": 87,
+      "sentence": "El proyecto es ambicioso; sin embargo, es viable.",
+      "base": "El proyecto es ambicioso sin embargo es viable",
+      "explicacion": "Punto y coma antes de conector contrastivo 'sin embargo'"
+    },
+    {
+      "id": 88,
+      "sentence": "Los pájaros cantaban; el sol brillaba; era un día perfecto.",
+      "base": "Los pájaros cantaban el sol brillaba era un día perfecto",
+      "explicacion": "Serie de oraciones cortas relacionadas con punto y coma"
+    },
+    {
+      "id": 89,
+      "sentence": "En Italia comí pasta; en Francia, croissants; en España, paella.",
+      "base": "En Italia comí pasta en Francia croissants en España paella",
+      "explicacion": "Estructura paralela con elipsis del verbo 'comí'"
+    },
+    {
+      "id": 90,
+      "sentence": "La historia se repite; los humanos no aprendemos.",
+      "base": "La historia se repite los humanos no aprendemos",
+      "explicacion": "Reflexión en dos partes separadas por punto y coma"
+    },
+    {
+      "id": 91,
+      "sentence": "Llegamos temprano; sin embargo, la función ya había comenzado.",
+      "base": "Llegamos temprano sin embargo la función ya había comenzado",
+      "explicacion": "Punto y coma antes de conector concesivo"
+    },
+    {
+      "id": 92,
+      "sentence": "Estudió toda la noche; aprobó el examen; ahora celebra.",
+      "base": "Estudió toda la noche aprobó el examen ahora celebra",
+      "explicacion": "Secuencia de acciones relacionadas con punto y coma"
+    },
+    {
+      "id": 93,
+      "sentence": "El candidato prometió: empleo, para los jóvenes; vivienda, para las familias; salud, para todos.",
+      "base": "El candidato prometió empleo para los jóvenes vivienda para las familias salud para todos",
+      "explicacion": "Enumeración compleja con punto y coma después de dos puntos"
+    },
+    {
+      "id": 94,
+      "sentence": "Unos estudian; otros trabajan; todos se esfuerzan.",
+      "base": "Unos estudian otros trabajan todos se esfuerzan",
+      "explicacion": "Distribución de actividades con punto y coma"
+    },
+    {
+      "id": 95,
+      "sentence": "El clima es impredecible en la montaña; por lo tanto, lleva ropa de abrigo.",
+      "base": "El clima es impredecible en la montaña por lo tanto lleva ropa de abrigo",
+      "explicacion": "Punto y coma antes de conector conclusivo"
+    },
+    {
+      "id": 96,
+      "sentence": "La empresa creció rápidamente; no obstante, enfrenta desafíos financieros.",
+      "base": "La empresa creció rápidamente no obstante enfrenta desafíos financieros",
+      "explicacion": "Punto y coma antes de 'no obstante' para introducir contraste"
+    },
+    {
+      "id": 97,
+      "sentence": "El equipo local jugó bien; sin embargo, perdió el partido.",
+      "base": "El equipo local jugó bien sin embargo perdió el partido",
+      "explicacion": "Contraste entre el juego y el resultado con punto y coma"
+    },
+    {
+      "id": 98,
+      "sentence": "Primero, investiga; luego, analiza; finalmente, concluye.",
+      "base": "Primero investiga luego analiza finalmente concluye",
+      "explicacion": "Pasos de un proceso separados por punto y coma"
+    },
+    {
+      "id": 99,
+      "sentence": "El informe incluye: introducción, con objetivos; metodología, con procedimientos; resultados, con análisis.",
+      "base": "El informe incluye introducción con objetivos metodología con procedimientos resultados con análisis",
+      "explicacion": "Estructura de informe con punto y coma en enumeración compleja"
+    },
+    {
+      "id": 100,
+      "sentence": "El viento soplaba fuerte; las olas rompían contra las rocas; el barco luchaba por mantenerse a flote.",
+      "base": "El viento soplaba fuerte las olas rompían contra las rocas el barco luchaba por mantenerse a flote",
+      "explicacion": "Descripción narrativa con punto y coma para crear tensión"
+    }
+  ]
+}
